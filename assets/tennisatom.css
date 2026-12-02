@@ -31,29 +31,10 @@ html:lang(zh) .page-tennisatom .ta-en { display: none !important; }
 .method b { font-weight: 500; }
 .method span { color: var(--ink-2); }
 .method + .sub { margin-top: 56px; }
-.net { position: relative; display: grid; grid-template-columns: 1.1fr 1fr 1.25fr; column-gap: 64px; margin-top: 24px; }
-.net .who { grid-column: 1 / -1; margin-bottom: 24px; font-size: 14px; color: var(--ink-2); }
-.net .col { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 18px; }
-.net .col.themes { justify-content: space-between; }
-.card { position: relative; padding: 14px 0 16px; border-top: 1px solid var(--rule); }
-.card h4 { margin-top: 4px; font: 400 clamp(22px, 1.8vw, 26px)/1.1 var(--display); letter-spacing: -.015em; }
-.card blockquote { margin: 10px 0 0; font-size: 15px; line-height: 1.45; }
-.card.place.hot { border-top-color: var(--accent); }
-.card.theme ul { margin-top: 8px; font-size: 14px; line-height: 1.45; }
-.card.theme li { margin-top: 6px; }
-.card.theme q { quotes: "\201C" "\201D"; }
-.card.theme i { color: var(--ink-2); }
-.card.theme .cf { font-size: 12.5px; color: var(--ink-2); }
-.card.venue { margin-top: auto; font-size: 14px; line-height: 1.45; }
-.hub { position: relative; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--ink); }
-.hub .big { font: 400 clamp(56px, 5.2vw, 76px)/1 var(--display); letter-spacing: -.04em; }
-.hub p + p { margin-top: 6px; font-size: 15px; line-height: 1.4; }
-.hub .pin-out { top: 18px; right: auto; left: -12px; }   
-.key { margin-top: auto; padding-top: 24px; font-size: 12.5px; color: var(--ink-2); }
-.key li { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
-.key i { display: inline-block; width: 26px; height: 0; border-top: 1.2px solid var(--rule); }
-.key i.dot { border-top-style: dotted; border-top-width: 2px; }
-.key i.hot { border-top: 1.6px solid var(--accent); }
+.ta-fig img { display: block; width: 100%; height: auto; }
+.ta-fig figcaption { margin-top: 14px; font-size: 14px; color: var(--ink-2); }
+.ta-net { max-width: 920px; margin-top: 24px; }
+.ta-dl { max-width: 1752px; }
 .gap-fig { max-width: 600px; }
 .gap-fig .note { max-width: 34em; font-size: 15px; color: var(--ink); }
 .gap-row { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 24px; align-items: center; margin-top: 8px; }
@@ -78,28 +59,6 @@ html:lang(zh) .page-tennisatom .ta-en { display: none !important; }
 .skeleton { grid-column: 2; grid-row: 1; }
 .skeleton img { max-width: 280px; }
 .skeleton figcaption { max-width: 24em; font-size: 12.5px; }
-.dl-key { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-bottom: 16px; font-size: 13px; color: var(--ink-2); }
-.dl-key span::before { content: ""; display: inline-block; width: 22px; height: 0; margin-right: 8px; vertical-align: middle; border-top: 2.4px solid var(--ink); }
-.dl-key .tobe::before { border-top-color: var(--accent); }
-.dl-key .gap::before { height: 10px; border: 0; background: var(--wash); }
-.journey { display: block; width: 100%; height: auto; overflow: visible; }
-.journey .gap { fill: var(--wash); }
-.journey .drop { stroke: var(--rule); stroke-width: .8; }
-.journey .asis { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
-.journey .tobe { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; }
-.journey .tobe.dashed { stroke-dasharray: 2 7; }
-.journey .pt.asis { fill: var(--ink); stroke: var(--paper); stroke-width: 2; }
-.journey .pt.tobe { fill: var(--accent); stroke: var(--paper); stroke-width: 2; }
-.journey .pt.tobe.open { fill: var(--paper); stroke: var(--accent); stroke-width: 2.4; }
-.journey .ring { fill: none; stroke: var(--ink-2); stroke-width: .7; }
-.journey .no { font: 400 13px var(--sans); fill: var(--ink-2); text-anchor: middle; }
-.steps6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 20px; margin-top: 8px; }
-.step { padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13.5px; line-height: 1.45; }
-.step.hot { border-top-color: var(--accent); }
-.step img.ic { width: 40px; height: auto; margin-bottom: 8px; }
-.step h4 { margin-top: 2px; font: 400 20px/1.1 var(--display); letter-spacing: -.01em; }
-.step .asis { margin-top: 6px; font-weight: 500; }
-.step .tobe { margin-top: 10px; padding-top: 8px; border-top: 1px dotted var(--rule); font-weight: 500; color: var(--accent-ink); }
 .hmw { max-width: 30em; font: 400 clamp(22px, 2vw, 28px)/1.3 var(--display); letter-spacing: -.01em; text-wrap: balance; }
 .opps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; margin-top: 40px; }
 .opp { padding-top: 12px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.5; }
@@ -284,7 +243,6 @@ html:lang(zh) .page-tennisatom .ta-en { display: none !important; }
   .chain li.in { padding-left: 14px; }
 }
 @media (max-width: 1100px) {
-  .steps6 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
   .essay { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 24px; }
   .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
   .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -294,12 +252,11 @@ html:lang(zh) .page-tennisatom .ta-en { display: none !important; }
   .act .blk { margin-top: 88px; }
   .bg, .lens, .value, .effects, .checked, .trio-row, .opps, .roles, .chat-intro, .after-row, .shown-row { grid-template-columns: minmax(0, 1fr); }
   .bg > div + div, .value > div + div, .opp + .opp, .grp + .grp { margin-top: 36px; }
-  .net { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
-  .net .col { display: contents; }                       
-  .net .col > * { order: var(--o); }
-  .net .card.place { margin: -10px 0 18px 24px; padding-top: 10px; border-top: 1px dotted var(--rule); }
-  .net .card.theme { margin-top: 18px; }
-  .net .hub, .net .card.venue, .net .key { margin-top: 24px; }
+  .ta-scroll { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .ta-net .ta-scroll img { width: 720px; max-width: none; }
+  .ta-dl .ta-scroll img { width: 1300px; max-width: none; }
+  .ta-fig::after { content: "Swipe sideways to see the whole drawing."; display: block; margin-top: 8px; font-size: 13px; color: var(--ink-2); }
+  html:lang(zh) .ta-fig::after { content: "左右滑动可看到整幅图。"; }
   .skeleton, .effects .sub, .effects .note, .env, .rules, .checked .sub, .checked .tests, .checked .plan, .checked .review { grid-column: 1; grid-row: auto; }
   .skeleton { margin-top: 40px; }
   .checked .review { margin-top: 32px; justify-self: start; }
@@ -323,8 +280,7 @@ html:lang(zh) .page-tennisatom .ta-en { display: none !important; }
   .tl .sb .dot { left: -29px; top: 7px; }
 }
 @media (max-width: 640px) {
-  .steps6, .lens-row, .zone-list, .checked .tests, .checks, .own ul { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
-  .journey .no { display: none; }
+  .lens-row, .zone-list, .checked .tests, .checks, .own ul { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
   .films, .essay { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .trio { flex-wrap: wrap; row-gap: 18px; }
   .trio figure { flex: 1 1 35%; }
