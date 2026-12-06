@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN" data-glass="smoke">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102f30">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'self'">
+  <title>洪流骑手 · 跑单决策模拟器</title>
+  <script src="./i18n.js"></script>
+  <link rel="stylesheet" href="./pomdp-v2.css">
+  <link rel="stylesheet" href="./skin/portfolio-ui.css" id="skinDark">
+  <link rel="stylesheet" href="./skin/mobile.css" id="skinPhone">
+  <link rel="stylesheet" href="./skin/glass.css" id="skinGlass">
+  <link rel="stylesheet" href="./shell.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/build/three.module.min.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <main id="pomdpGame" class="pomdp-game" aria-label="第一人称外卖骑手体验">
+    <canvas id="gameCanvas" aria-label="第一人称城市骑行画面"></canvas>
+    <div class="world-shade" aria-hidden="true"></div>
+    <p id="webglFallback" class="fallback is-hidden" role="status">3D画面暂时没有加载，操作仍可继续。</p>
+
+    <header id="hud" class="hud is-hidden">
+        <div id="objectiveChip" class="objective-chip">
+          <small id="segmentLabel">午高峰 · 第1/12家</small>
+          <strong id="merchantLabel">当前店铺：灯火便当</strong>
+          <div id="storeProgress" class="store-progress" role="img" aria-label="本店进度：第 1 / 6 组">
+            <span id="storeProgressTitle">本店进度</span>
+            <span id="storeProgressNodes" class="store-progress-nodes" aria-hidden="true"></span>
+            <small id="storeProgressLabel">1/6组</small>
+          </div>
+          <span id="objectiveLabel" class="objective-state">去店里取餐</span>
+      </div>
+      <div class="status-strip">
+        <div id="capacityStatus" class="capacity-status">
+          <span>接单余力</span>
+          <div id="capacityCells" class="capacity-cells" aria-label="接单余力"></div>
+        </div>
+        <div id="incomeStatus" class="income-status"><span>收入</span><strong id="incomeValue">¥0</strong></div>
+      </div>
+    </header>
+
+    <aside id="riderNotebook" class="rider-notebook is-hidden" aria-label="骑手笔记：刚才的取餐记录" aria-live="polite">
+      <span class="notebook-tab">骑手笔记</span>
+      <div class="notebook-page">
+        <small>刚才的取餐记录</small>
+        <strong id="notebookMerchant">灯火便当</strong>
+        <div class="notebook-rule" aria-hidden="true"></div>
+        <p id="historyFact1" class="history-fact-row">上一次：没等多久，取到餐了</p>
+        <p id="historyFact2" class="history-fact-row is-hidden"></p>
+      </div>
+    </aside>
+
+    <section id="travelPrompt" class="travel-prompt is-hidden" aria-live="polite">
+      <span id="travelIcon" class="travel-icon">➜</span>
+      <div><strong id="travelTitle">出发取餐</strong><small id="travelDetail">自动导航</small></div>
+      <i><b id="travelProgress"></b></i>
+    </section>
+
+      <section id="routeDecision" class="decision-dock is-hidden" tabindex="-1" aria-labelledby="routeDecisionTitle">
+      <div class="decision-copy">
+        <span class="eyebrow">到店了</span>
+        <h1 id="routeDecisionTitle">新餐还没好。你怎么安排？</h1>
+          <p id="experienceText">你以前午高峰跑这家店：有时很快，有时会拖一会儿。</p>
+        </div>
+      <div class="time-glance" aria-label="订单紧迫程度">
+        <p class="glance-legend">剩余时间</p>
+        <article id="carriedOrderCard">
+          <div><span>已取的单</span><strong id="carriedUrgencyLabel">有点赶</strong></div>
+          <div class="urgency-track"><i id="carriedUrgency"></i></div>
+          <small id="carriedDestination">送往花园里</small>
+        </article>
+        <article id="newOrderCard">
+          <div><span>待取的单</span><strong id="newUrgencyLabel">时间还够</strong></div>
+          <div class="urgency-track new-order"><i id="newUrgency"></i></div>
+          <small id="platformText">平台排的时间比较宽裕</small>
+        </article>
+      </div>
+      <div id="routeActions" class="route-actions">
+        <button type="button" data-route="wait_until_ready">
+          <span class="action-icon">◷</span>
+          <strong>等餐做好再一起送</strong>
+          <small>留在店里等到新餐做好，再把这两单一起送。</small>
+        </button>
+        <button type="button" data-route="deliver_carried_first">
+          <span class="action-icon">➜</span>
+          <strong>先送手上这单</strong>
+          <small>现在就去送手上这单，送完再回来，但要折返一次。</small>
+        </button>
+      </div>
+    </section>
+
+    <section id="speedDecision" class="speed-dock is-hidden" aria-labelledby="speedTitle">
+      <div class="speed-heading"><h2 id="speedTitle">准备骑多快？</h2><p id="chosenRouteText">选定后，到两单送完都按这一档骑。</p></div>
+      <div id="routeTransitionStatus" class="route-transition-status is-hidden" role="status" aria-live="polite">
+        <span aria-hidden="true"><i></i><i></i><i></i></span>
+        <strong>路线定好了，准备出发</strong>
+      </div>
+      <div class="gear-legend" aria-hidden="true"><span>省时程度</span><span>事故风险</span></div>
+      <div id="gearLever" class="gear-lever" role="radiogroup" aria-label="骑行档位">
+        <button type="button" data-speed="normal" role="radio" aria-checked="false"><b>1</b><strong>稳骑</strong><span class="gear-meter"><i></i><em></em></span><small>慢一些 · 风险低</small></button>
+        <button type="button" data-speed="rush" role="radio" aria-checked="false"><b>2</b><strong>赶路</strong><span class="gear-meter"><i></i><em></em></span><small>快一些 · 风险中</small></button>
+        <button type="button" data-speed="sprint" role="radio" aria-checked="false"><b>3</b><strong>冲刺</strong><span class="gear-meter"><i></i><em></em></span><small>最快 · 风险高</small></button>
+      </div>
+      <button id="goButton" class="primary-button" type="button" disabled>先选一个档位</button>
+    </section>
+
+    <aside id="customerMessageCard" class="customer-message-card is-hidden" role="status" aria-live="assertive" aria-atomic="true">
+      <span class="customer-message-avatar" aria-hidden="true">客</span>
+      <div>
+        <small>顾客发来消息</small>
+        <strong id="customerMessageText">您好，送到后放门口就行，谢谢。</strong>
+      </div>
+    </aside>
+
+    <aside id="feedbackCard" class="feedback-card is-hidden" role="status" aria-live="assertive">
+      <span id="feedbackIcon">✓</span>
+      <div><small id="feedbackKicker">回到店里</small><strong id="feedbackTitle">餐已经做好了</strong><p id="feedbackText">你不用继续等，接着去送新单。</p></div>
+    </aside>
+
+    <aside id="rewardBurst" class="reward-burst is-hidden" aria-live="polite">
+      <span id="rewardBurstLabel">收入入账</span>
+      <strong id="rewardBurstValue">+¥24</strong>
+      <em id="rewardBurstLoss" class="is-hidden">超时少赚 ¥4</em>
+    </aside>
+
+    <section id="resultCard" class="result-card is-hidden" aria-labelledby="resultTitle">
+      <span class="eyebrow">跑完一单</span>
+      <h2 id="resultTitle">两单都送到了</h2>
+      <div id="resultGrid" class="result-grid">
+        <article><span>手上这单</span><strong id="carriedResult">准时</strong><small id="carriedLateLoss" class="late-income-loss is-hidden">比准时少赚 ¥4</small></article>
+        <article><span>新取这单</span><strong id="newResult">准时</strong><small id="newLateLoss" class="late-income-loss is-hidden">比准时少赚 ¥4</small></article>
+        <article><span>路上</span><strong id="incidentResult">未出事故</strong></article>
+        <article><span>赚到</span><strong id="incomeResult">+¥24</strong></article>
+      </div>
+      <div id="incidentConsequences" class="incident-consequences is-hidden" role="status">
+        <span>事故后果</span>
+        <div>
+          <strong id="incidentDelayResult">导致送餐误时</strong>
+          <strong id="incidentCapacityResult">接单余力 −1</strong>
+        </div>
+      </div>
+      <button id="continueButton" class="primary-button" type="button">继续跑单</button>
+    </section>
+
+    <section id="startScreen" class="start-screen">
+      <div class="start-copy">
+        <span class="eyebrow">午高峰 · 骑手上岗</span>
+        <h1>洪流骑手</h1>
+        <p>今天你来当一次外卖骑手，目标就是多赚钱。平台已经排好订单并自动导航，你负责决定是否等到餐好再一起送，并且选择骑行速度。</p>
+        <button id="startButton" class="primary-button" type="button">下面是试跑环节 <span>→</span></button>
+        <small id="modeDescription">正式班次：2家店 · 每家6组订单</small>
+      </div>
+      <div class="start-goal"><span>目标</span><strong>少迟到，多赚钱</strong></div>
+    </section>
+
+    <section id="briefingModal" class="modal-layer is-hidden" role="dialog" aria-modal="true" aria-labelledby="briefingTitle">
+      <div class="briefing-card">
+        <div class="step-progress"><span id="briefingStep">上岗准备 · 1/1</span><i><b id="briefingProgress"></b></i></div>
+        <span id="briefingKicker" class="eyebrow">熟悉跑法</span>
+        <h2 id="briefingTitle">你就是今天跑单的骑手</h2>
+        <p id="briefingLead"></p>
+        <div id="briefingVisual" class="briefing-visual"></div>
+        <button id="briefingNext" class="primary-button" type="button">戴好头盔，出发 <span>→</span></button>
+      </div>
+    </section>
+
+    <section id="tutorialCoach" class="tutorial-coach is-hidden" role="dialog" aria-modal="true" aria-labelledby="coachTitle">
+      <div class="coach-card">
+        <span id="coachStep" class="eyebrow">上岗提示</span>
+        <h2 id="coachTitle">先看这里</h2>
+        <p id="coachText">先看清眼前的情况，再决定怎么跑。</p>
+        <button id="coachNext" class="primary-button" type="button">明白了，继续</button>
+      </div>
+    </section>
+
+    <section id="notebookTutorialModal" class="modal-layer is-hidden" role="dialog" aria-modal="true" aria-labelledby="notebookTutorialTitle">
+      <div class="notebook-tutorial-card">
+        <div class="step-progress"><span id="notebookTutorialStep">上岗提示 · 8/12</span><i><b></b></i></div>
+        <span class="eyebrow">跑过一组以后</span>
+        <h2 id="notebookTutorialTitle">先认一下骑手笔记</h2>
+        <p id="notebookTutorialCopy">骑手笔记会记录下最近两次取单的情况，帮助你判断这家店目前的出餐速度。</p>
+        <div class="notebook-tutorial-layout">
+          <div class="notebook-tutorial-page" aria-label="骑手笔记示例">
+            <small>刚才的取餐记录</small>
+            <strong id="notebookTutorialMerchant">当前店铺</strong>
+            <i aria-hidden="true"></i>
+            <p id="notebookTutorialFact1" class="history-fact-row">上一次：刚才的情况已经记下</p>
+            <p id="notebookTutorialFact2" class="history-fact-row is-hidden"></p>
+          </div>
+          <div class="notebook-tutorial-rules">
+            <article><b>表情怎么读</b><span id="notebookTutorialHowToRead">表情反映等餐耗时；若有折返箭头，表示该次选择了折返送餐。</span></article>
+            <article><b>不替代判断</b><span>它只提供一个店内情况的参考，不直接说明忙不忙。</span></article>
+            <article><b>每家店情况不同</b><span>到了下一家店，笔记会进行清空。</span></article>
+          </div>
+        </div>
+        <button id="notebookTutorialNext" class="primary-button" type="button">看懂了，继续跑单</button>
+      </div>
+    </section>
+
+    <section id="breakModal" class="modal-layer is-hidden" role="dialog" aria-modal="true" aria-labelledby="breakTitle">
+      <div class="break-card"><span class="eyebrow">这家店跑完了</span><h2 id="breakTitle">看看有没有接到最后一单</h2><div id="breakBonus" class="break-bonus"><span>最后加单</span><strong id="breakBonusTitle">接到了 · +¥12</strong><small id="breakBonusText">还剩两格余力，这单稳稳接到了。</small></div><p id="breakNextText">到了下一家店，接单余力会恢复，骑手笔记也会重新开始。新店什么情况，还得重新看。</p><button id="breakButton" class="primary-button" type="button">前往下一家店</button></div>
+    </section>
+
+    <section id="summaryModal" class="modal-layer is-hidden" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+      <div class="summary-card"><span class="eyebrow">今天的账</span><h2 id="summaryTitle">今天收工</h2><div id="summaryGrid" class="summary-grid"></div><div class="summary-actions"><button id="downloadButton" type="button">保存今天的账</button><button id="restartButton" class="primary-button" type="button">再跑一次</button></div></div>
+    </section>
+
+    <pre id="debugPanel" class="debug-panel is-hidden" aria-hidden="true"></pre>
+  </main>
+  <script>
+    // what the study's launcher page set before the game loaded: its mechanism (the customer's messages); here a short shift
+    (() => { const p = new URLSearchParams(location.search); let changed = false;
+      if (!p.has("mode")) { p.set("mode", "preview"); changed = true; }
+      if (!p.has("mechanism")) { p.set("mechanism", "k-u-unified-v1.3-pomdp-signal"); changed = true; }
+      if (changed) history.replaceState(null, "", location.pathname + "?" + p.toString() + location.hash); })();
+  </script>
+  <script src="./src/pomdp-v2-mainline.js"></script>
+  <script src="./src/pomdp-v2-history-presentation.js"></script>
+  <script src="./src/pomdp-v2-sim.js"></script>
+  <script src="./src/experiment-telemetry.js"></script>
+  <script type="module" src="./src/pomdp-v2-app.js"></script>
+  <script type="module" src="./shell.js"></script>
+</body>
+</html>

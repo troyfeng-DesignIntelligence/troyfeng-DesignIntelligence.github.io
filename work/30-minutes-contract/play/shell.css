@@ -1,0 +1,18 @@
+/* The portfolio's own additions over the study build's page (2026-12-05): nothing of the task is touched. */
+.world-shade { background: none; }
+.world-shade::before, .world-shade::after { display: none; }
+#downloadButton { display: none; }      /* nothing is collected on this page: there is no file to save */
+/* the way back: placed here; its look is given at no weight (:where), so each skin dresses it as its own */
+.shell-back { position: absolute; z-index: 9; left: 24px; bottom: 22px; font-weight: 500; line-height: 1.2; letter-spacing: .02em; text-decoration: none; }
+:where(.shell-back) { padding: 6px 10px 5px; border: 1px solid #101314; background: #f7f6f1; color: #101314; font-size: 12px; }
+:where(.shell-back:hover, .shell-back:focus-visible) { background: #101314; color: #f7f6f1; }
+/* a phone or a narrow window has no corner to spare while the game is on (the panels reach the edges): the way back
+   shows on the opening screen only */
+@media (max-width: 1100px) {
+  .shell-back { left: 14px; top: max(16px, env(safe-area-inset-top)); bottom: auto; z-index: 21; }
+  .pomdp-game:not(:has(.start-screen:not(.is-hidden))) .shell-back { display: none; }
+}
+.shell-leave { display: block; width: fit-content; margin: 14px auto 0; color: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: .2em; }
+/* English edition: the one word a stylesheet writes (the study's tag on the page about the rider's notes). It comes from
+   the dictionary: shell/i18n.js sets the custom property from shell/en.json; the words after the comma only if it did not. */
+html[lang="en"] .notebook-tutorial-page::before { content: var(--en-rider-notes, "Rider\2019s notes"); }

@@ -1,0 +1,83 @@
+/* Portfolio UI skin v2, "paper" (2026-12-05).
+   Loaded after the September skin (hero-base/render/portfolio-ui.css) and, like it, presentation only: the same elements,
+   copy, order and timing as study build v1.3; the study build itself is never touched.
+   The look is the portfolio's own: slips of white paper with ink on them, as the June receipts were; one accent, the
+   receipt red, kept for what the study is about (the urging message, the accident risk, a loss). Selection and the
+   primary action are ink. Solid surfaces, square corners, no blur, no shadow. */
+:root {
+  --ink: #101314;
+  --muted: #474e51;
+  --dim: #798184;
+  --yellow: #101314;              /* the September skin's accent slots become ink */
+  --mint: #101314;
+  --red: #d6402e;
+  --orange: #d6402e;
+  --line: rgba(16, 19, 20, .16);
+  --line-strong: rgba(16, 19, 20, .42);
+  --surface: #f7f6f1;
+  --surface-2: #f7f6f1;
+  --shadow: none;
+  --shadow-tight: none;
+  --r: 2px;
+  --r-s: 2px;
+  --paper: #f7f6f1;
+}
+
+.objective-chip, .status-strip, .notebook-page, .decision-dock, .speed-dock, .result-card, .travel-prompt, .feedback-card,
+.customer-message-card, .coach-card, .briefing-card, .break-card, .summary-card, .notebook-tutorial-card, .start-goal,
+.notebook-tutorial-page {
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+  border: 1px solid var(--ink); background: var(--paper);
+}
+.rider-notebook { filter: none; }
+.eyebrow { color: var(--dim); font-weight: 500; }
+/* the notes' tab sits on the street, not on a slip: its own small slip, joined to the page under it */
+.notebook-tab { display: inline-block; margin: 0; padding: 3px 8px 2px; border: 1px solid var(--ink); border-bottom: 0; background: var(--paper); color: var(--ink); font-weight: 500; }
+
+/* the primary action: ink, its words in paper */
+.primary-button, .summary-actions .primary-button { background: var(--ink); color: var(--paper); }
+.primary-button:disabled { border: 1px solid var(--line-strong); background: transparent; color: var(--dim); }
+.travel-icon { background: var(--ink); color: var(--paper); }
+.gear-lever button[aria-checked="true"] b { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.gear-lever button[aria-checked="true"], .route-actions button.is-committed,
+.route-actions button:hover, .route-actions button:focus-visible { border-color: var(--ink); background: rgba(16, 19, 20, .05); box-shadow: inset 0 0 0 1px var(--ink); }
+.gear-lever button:hover { background: rgba(16, 19, 20, .04); }
+.feedback-card > span { background: var(--ink); color: var(--paper); }
+
+/* what the September skin painted dark behind small marks */
+.store-progress-nodes i, .store-progress-nodes i.is-current, .history-route-badge { background: var(--paper); }
+.store-progress-nodes i.is-complete { background: var(--ink); }
+.urgency-track, .travel-prompt > i, .step-progress i { background: rgba(16, 19, 20, .13); }
+.history-emotion-extra { fill: rgba(16, 19, 20, .1); }
+.reward-burst em { background: var(--paper); border-color: var(--red); }
+
+/* the one accent: the urging message, hurry, risk, loss */
+.customer-message-card { border-left: 1px solid var(--ink); }
+.customer-message-avatar { background: var(--ink); color: var(--paper); }
+.customer-message-card[data-condition="urging"] { border-color: var(--red); border-left-width: 5px; }
+.customer-message-card[data-condition="urging"] .customer-message-avatar { background: var(--red); color: #fff; }
+.customer-message-card[data-condition="urging"] strong { color: var(--red); }
+.time-glance article.is-watch strong { color: var(--ink); }
+.time-glance article.is-urgent strong, .time-glance article.is-urgent .urgency-track i { color: var(--red); }
+.time-glance article.is-urgent .urgency-track i { background: var(--red); }
+.history-fact-symbol[data-expression="weary"] { background: rgba(214, 64, 46, .1); border-color: var(--red); color: var(--red); }
+.incident-consequences { border-color: var(--red); background: rgba(214, 64, 46, .06); }
+.incident-consequences strong { border-color: rgba(214, 64, 46, .45); }
+.travel-prompt { border-left: 1px solid var(--ink); }
+.travel-prompt.is-waiting .travel-icon { background: var(--red); color: #fff; }
+.capacity-status.is-low .capacity-cells i.is-full { border-color: var(--red); background: var(--red); }
+.break-bonus strong, .start-goal strong, .income-status strong, .notebook-tutorial-rules b { color: var(--ink); }
+.break-bonus.is-missed strong { color: var(--red); }
+
+/* the opening and the cards over the street */
+.start-screen { background: linear-gradient(90deg, var(--paper) 0 40%, transparent 40%); }
+.start-copy { max-width: min(30vw, 460px); }
+@media (max-width: 760px) {
+  .start-screen { background: linear-gradient(0deg, var(--paper) 0 52%, transparent 52%); }
+  .start-copy { max-width: none; }
+}
+.start-copy h1 { color: var(--ink); }
+.start-copy p { color: var(--muted); }
+.modal-layer { background: rgba(247, 246, 241, .78); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.tutorial-focus { outline: 2px solid var(--red) !important; }
+.notebook-tutorial-page::before { background: var(--ink); color: var(--paper); }

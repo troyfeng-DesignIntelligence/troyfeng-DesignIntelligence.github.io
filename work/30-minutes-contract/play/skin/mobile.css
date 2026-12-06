@@ -1,0 +1,23 @@
+/* The September skin was made for a wide screen and, coming after the study build's stylesheet, undoes that build's
+   own phone layout. This sheet gives the phone its measures back (the study build's values, restated), so the skins only
+   change the look there. Loaded between portfolio-ui.css and paper.css (2026-12-05). */
+@media (max-width: 760px) {
+  .hud { inset: max(10px, env(safe-area-inset-top)) 10px auto; }
+  .objective-chip { min-width: 0; padding: 9px 11px; }
+  .objective-chip strong { font-size: 14px; }
+  .status-strip { padding: 9px 10px; gap: 10px; }
+  .income-status { padding-left: 10px; }
+  .income-status strong { font-size: 15px; }
+  .decision-dock { bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); padding: 16px; }
+  .decision-copy h1 { font-size: 23px; }
+  .decision-copy p { max-width: none; }
+  .time-glance { margin: 13px 0 10px; gap: 12px; }
+  .route-actions { gap: 7px; margin: 10px 0 0; padding-top: 10px; }
+  .route-actions button { grid-template-columns: auto 1fr; gap: 3px 12px; min-height: 70px; padding: 11px 12px; }
+  .speed-dock { right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); padding: 15px; }
+  .result-card { bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); padding: 16px; }
+  .travel-prompt { bottom: max(14px, env(safe-area-inset-bottom)); }
+  .rider-notebook { width: auto; }
+  .start-screen { align-items: flex-end; padding: 24px 20px max(34px, env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(17, 18, 16, .94) 0 55%, rgba(17, 18, 16, .16)); }
+  .start-copy h1 { font-size: 54px; }
+}

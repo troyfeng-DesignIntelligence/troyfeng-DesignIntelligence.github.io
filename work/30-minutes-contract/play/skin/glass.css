@@ -1,0 +1,479 @@
+/* Portfolio UI skin v3, "glass" (2026-12-05): translucent panes with some substance to them, every word still easy to read.
+   Loaded after the September skin (hero-base/render/portfolio-ui.css) and mobile.css, in place of paper.css. Like them it
+   is presentation only: the same elements, copy, order and timing as study build v1.3; the study build is never touched.
+
+   The material. Every panel is a pane of frosted glass standing over the street. What is behind a pane is blurred, its
+   colours strengthened, and its light and dark pulled toward the middle before the tint goes on: so the tint can stay
+   thin and the street still comes through as colour, never as shapes that compete with the words. On the pane: a fine
+   grain (grain.png), a light hairline inside its edge and a dark one outside. No glow, no gradient.
+
+   Reading. Filter and tint together are a straight-line map of whatever is behind a pane into a band the words are safe
+   on: frost turns black..white into 184..252 (of 255), smoke into 38..84; the small dense cards 210..251 and 33..67.
+   So ink on frost keeps its contrast even over black, light words on smoke even over white (glass_check.py measures
+   every word on real frames and on those two extremes). Words in the accent red sit on denser wells. No line of words is
+   smaller than 12 px on a wide screen (the numerals inside one small diagram are 11 px).
+
+   One accent, the receipt red, kept for what the study is about: the urging message, time running out, the accident
+   risk, a loss. Selection and the primary action are ink.
+
+   Two tones of the same glass: smoke (html[data-glass="smoke"], dark glass with light words; the page's own, set on its
+   <html>) and frost (milk glass with ink on it; ?skin=frost). */
+:root {
+  color-scheme: light;
+  --ink: #0d1012;
+  --muted: #262d30;
+  --dim: #343c3f;
+  --red: #b4281a;                 /* red as words */
+  --red-mark: #cf3a27;            /* red as marks and fills; white words on it keep 4.9:1 */
+  --orange: #cf3a27;
+  --yellow: #0d1012;              /* the September skin's accent slots become ink */
+  --mint: #0d1012;
+  --solid: #0d1012;               /* the primary action and filled marks */
+  --on-solid: #f6f6f1;
+  --line: rgba(13, 16, 18, .16);
+  --line-strong: rgba(13, 16, 18, .38);
+  --pane: rgba(250, 250, 248, .5);
+  --pane-dense: rgba(250, 250, 248, .7);
+  --pane-fx: blur(14px) saturate(2.4) contrast(.366) brightness(1.459);
+  --well: rgba(255, 255, 255, .34);
+  --well-hover: rgba(255, 255, 255, .58);
+  --well-on: rgba(255, 255, 255, .74);
+  --well-dense: rgba(255, 255, 255, .82);
+  --node: #f1f2ee;
+  --track: rgba(13, 16, 18, .17);
+  --edge-in: rgba(255, 255, 255, .7);
+  --edge-out: rgba(13, 16, 18, .38);
+  --lift: 0 18px 34px -22px rgba(6, 8, 10, .6);
+  --veil: rgba(238, 240, 237, .3);
+  --veil-fx: blur(16px) saturate(1.5) contrast(.72) brightness(1.2);
+  --card: rgba(250, 250, 248, .72);
+  --surface: var(--pane);
+  --surface-2: var(--pane-dense);
+  --shadow: none;
+  --shadow-tight: none;
+  --r: 12px;
+  --r-s: 8px;
+  --r-xs: 5px;
+  --grain: url("./grain.png");
+}
+html[data-glass="smoke"] {
+  color-scheme: dark;
+  --ink: #f7f6f0;
+  --muted: #ebe9e0;
+  --dim: #dedcd2;
+  --red: #ff8f7c;
+  --yellow: #f7f6f0;
+  --mint: #f7f6f0;
+  --solid: #f7f6f0;
+  --on-solid: #0d1012;
+  --line: rgba(247, 246, 240, .16);
+  --line-strong: rgba(247, 246, 240, .38);
+  --pane: rgba(13, 15, 17, .4);
+  --pane-dense: rgba(13, 15, 17, .55);
+  --pane-fx: blur(14px) saturate(2.6) contrast(.415) brightness(.724);
+  --well: rgba(0, 0, 0, .16);
+  --well-hover: rgba(0, 0, 0, .04);
+  --well-on: rgba(0, 0, 0, .3);
+  --well-dense: rgba(0, 0, 0, .4);
+  --node: #14171a;
+  --track: rgba(247, 246, 240, .2);
+  --edge-in: rgba(255, 255, 255, .2);
+  --edge-out: rgba(0, 0, 0, .58);
+  --lift: 0 18px 34px -22px rgba(0, 0, 0, .85);
+  --veil: rgba(10, 12, 14, .25);
+  --veil-fx: blur(16px) saturate(1.6) contrast(.8) brightness(.62);
+  --card: rgba(13, 15, 17, .42);
+}
+
+body { color: var(--ink); }
+
+/* ---------- the pane ---------- */
+.objective-chip, .status-strip, .notebook-page, .decision-dock, .speed-dock, .result-card, .travel-prompt, .feedback-card,
+.customer-message-card, .coach-card, .start-goal, .reward-burst, .shell-back, .fallback {
+  border: 1px solid var(--edge-in);
+  border-radius: var(--r);
+  background: var(--grain) 0 0 / 96px, var(--pane);
+  -webkit-backdrop-filter: var(--pane-fx); backdrop-filter: var(--pane-fx);
+  box-shadow: 0 0 0 1px var(--edge-out), var(--lift);
+  color: var(--ink);
+}
+/* the small cards that land in the middle of the picture, over shopfronts and signs: denser */
+.travel-prompt, .feedback-card, .customer-message-card, .coach-card, .reward-burst, .shell-back, .fallback { background: var(--grain) 0 0 / 96px, var(--pane-dense); }
+.result-card.has-problem, .feedback-card[data-tone] { border-color: var(--edge-in); }
+
+.eyebrow { color: var(--dim); font-size: 12px; font-weight: 600; letter-spacing: .1em; }
+
+/* the primary action: solid, the one opaque thing on a pane */
+.primary-button, .summary-actions .primary-button { min-height: 46px; border: 0; border-radius: var(--r-s); background: var(--solid); color: var(--on-solid); font-size: 15px; font-weight: 600; }
+.primary-button:not(:disabled):hover { filter: none; box-shadow: 0 0 0 2px var(--edge-in), 0 0 0 3px var(--solid); }
+.primary-button:disabled { border: 1px solid var(--line-strong); background: transparent; color: var(--muted); }
+
+/* ---------- HUD ---------- */
+.objective-chip { min-width: 284px; gap: 5px; padding: 12px 16px 13px; }
+.objective-chip small { color: var(--muted); font-size: 12px; letter-spacing: .04em; }
+.objective-chip strong { font-size: 16px; font-weight: 600; }
+.objective-chip span { color: var(--muted); }
+.objective-chip .objective-state { color: var(--muted); font-size: 12.5px; }
+.objective-chip .store-progress > span:first-child, .store-progress > small { color: var(--muted); font-size: 12px; letter-spacing: .02em; }
+.store-progress-nodes::before { background: var(--line-strong); }
+.store-progress-nodes i { border-color: var(--line-strong); background: var(--node); }
+.store-progress-nodes i.is-complete { border-color: var(--ink); background: var(--ink); }
+.store-progress-nodes i.is-current { border-color: var(--ink); background: var(--node); }
+.store-progress-nodes i.is-upcoming { opacity: 1; }
+.status-strip { gap: 18px; padding: 11px 16px 12px; }
+.income-status { border-left-color: var(--line); }
+.capacity-status > span, .income-status > span { color: var(--muted); font-size: 12px; letter-spacing: .06em; }
+.capacity-cells i { width: 14px; height: 7px; border-color: var(--line-strong); }
+.capacity-cells i.is-full, .capacity-status.is-mid .capacity-cells i.is-full { border-color: var(--ink); background: var(--ink); }
+.capacity-status.is-low .capacity-cells i.is-full { border-color: var(--red-mark); background: var(--red-mark); }
+.income-status strong { color: var(--ink); font-size: 19px; }
+.income-status.is-earning strong { animation-name: glass-pop; }
+
+/* ---------- Rider notes: one pane, its name a tag in the corner ---------- */
+/* the notes come in by moving only: an ancestor that fades or carries a filter cuts the pane off from the street behind it */
+.rider-notebook { width: 284px; filter: none; animation-name: glass-from-left; }
+/* under the HUD's left chip, on its edges, at every width. (From 1360 px the study build moves the notes to the lower
+   right. This skin's dock is wider than the study's and lay over them there in windows up to about 1520 px wide.) */
+@media (min-width: 761px) { .rider-notebook { left: 22px; right: auto; top: 148px; bottom: auto; animation-name: glass-from-left; } }
+.notebook-page { padding: 14px 16px 15px; animation: glass-fade .34s var(--ease-out) both; }
+.notebook-tab { position: absolute; z-index: 2; top: 12px; right: 13px; margin: 0; padding: 2px 7px 1px; border: 1px solid var(--line-strong); border-radius: var(--r-xs); background: none; color: var(--dim); font-size: 12px; font-weight: 500; letter-spacing: .06em; }
+.notebook-page small { color: var(--dim); font-size: 12px; letter-spacing: .04em; }
+.notebook-page strong { color: var(--ink); font-size: 16px; }
+.notebook-rule { margin: 7px 0 8px; background: var(--line-strong); }
+.notebook-page p { color: var(--ink); font-size: 13.5px; }
+.notebook-page p + p { color: var(--muted); }
+.notebook-page em { color: var(--dim); font-size: 12px; }
+.history-fact-row { min-height: 30px; }
+.history-fact-symbol { border-color: var(--line-strong); background: var(--well); color: var(--ink); }
+.history-fact-symbol[data-expression="weary"] { border-color: var(--red-mark); background: var(--well-dense); color: var(--red); }
+.history-emotion-extra { fill: var(--track); }
+.history-route-badge { border-color: var(--line-strong); background: var(--node); color: var(--ink); font-size: 10px; }
+
+/* ---------- Travel prompt / feedback / the customer's message ---------- */
+.travel-prompt { width: min(420px, calc(100vw - 32px)); padding: 10px 14px; border-radius: var(--r-s); }
+.travel-icon { border-radius: var(--r-xs); background: var(--solid); color: var(--on-solid); }
+.travel-prompt strong { font-size: 15px; }
+.travel-prompt small { color: var(--muted); font-size: 13px; }
+.travel-prompt > i { height: 3px; background: var(--track); }
+.travel-prompt > i b { background: var(--ink); }
+.travel-prompt.is-waiting .travel-icon { background: var(--red-mark); color: #fff; }
+.travel-prompt.is-waiting > i b { background: var(--red-mark); }
+
+.feedback-card { padding: 15px 18px 16px; }
+.feedback-card > span { border-radius: var(--r-xs); background: var(--solid); color: var(--on-solid); }
+.feedback-card[data-tone="watch"] > span, .feedback-card[data-tone="danger"] > span { background: var(--red-mark); color: #fff; }
+.feedback-card small { color: var(--dim); font-size: 12px; font-weight: 600; letter-spacing: .08em; }
+.feedback-card strong { font-size: 19px; }
+.feedback-card p { color: var(--muted); font-size: 13.5px; }
+
+.customer-message-card { width: min(520px, calc(100vw - 32px)); padding: 12px 16px 13px; border-radius: var(--r-s); }
+.customer-message-avatar { border-radius: var(--r-xs); background: var(--solid); color: var(--on-solid); }
+.customer-message-card small { color: var(--dim); font-size: 12px; letter-spacing: .06em; }
+.customer-message-card strong { color: var(--ink); font-size: 16px; font-weight: 600; }
+/* the urging message: the accent is a bar and the sender's mark; the words stay ink */
+.customer-message-card[data-condition="urging"] { border-left: 5px solid var(--red-mark); }
+.customer-message-card[data-condition="urging"] .customer-message-avatar { background: var(--red-mark); color: #fff; }
+
+/* ---------- Decision dock (route) ---------- */
+.decision-copy h1 { font-size: clamp(23px, 2.2vw, 28px); }
+.decision-copy p { max-width: 350px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.time-glance { margin-top: 16px; }
+.glance-legend { color: var(--dim); font-size: 12px; letter-spacing: .08em; }
+.time-glance article, .time-glance article.is-watch, .time-glance article.is-urgent { border-color: var(--line-strong); }
+.time-glance article > div:first-child { align-items: center; min-height: 23px; font-size: 13px; }
+.time-glance article > div:first-child span { color: var(--muted); }
+.time-glance article strong { color: var(--ink); font-weight: 600; }
+/* how pressed an order is: plain, then outlined, then red; the red one is a solid chip, so its words never depend on the pane */
+.time-glance article.is-watch strong { padding: 1px 7px 0; border: 1px solid var(--ink); border-radius: var(--r-xs); color: var(--ink); }
+.time-glance article.is-urgent strong { padding: 2px 8px 1px; border-radius: var(--r-xs); background: var(--red-mark); color: #fff; }
+.time-glance article small { color: var(--dim); font-size: 12px; }
+.urgency-track { height: 4px; margin-top: 8px; background: var(--track); }
+.urgency-track i, .urgency-track.new-order i, .time-glance article.is-watch .urgency-track i { background: var(--ink); }
+.time-glance article.is-urgent .urgency-track i { background: var(--red-mark); }
+.route-actions { margin-top: 16px; padding-top: 16px; border-top-color: var(--line); }
+.route-actions button { min-height: 60px; border-color: var(--line-strong); border-radius: var(--r-s); background: var(--well); color: var(--ink); }
+.route-actions button:hover, .route-actions button:focus-visible { border-color: var(--ink); background: var(--well-hover); }
+.route-actions button.is-committed { border-color: var(--ink); background: var(--well-on); box-shadow: inset 0 0 0 1px var(--ink); }
+.action-icon, .route-actions [data-route="wait_until_ready"] .action-icon, .route-actions [data-route="deliver_carried_first"] .action-icon { border-color: var(--line-strong); border-radius: var(--r-xs); color: var(--ink); }
+.route-actions strong { font-size: 16px; }
+.route-actions small { color: var(--muted); font-size: 13px; }
+
+/* ---------- Speed dock (pace) ---------- */
+.speed-dock { width: min(436px, calc(100vw - 44px)); }
+.speed-heading h2 { font-size: 21px; }
+.speed-heading p { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.route-transition-status { border-color: var(--line-strong); border-radius: var(--r-s); background: var(--well); color: var(--muted); }
+.route-transition-status i { background: var(--ink); }
+.route-transition-status strong { font-size: 13px; }
+.gear-legend { color: var(--dim); font-size: 12px; }
+.gear-lever button { min-height: 56px; border-color: var(--line-strong); border-radius: var(--r-s); background: var(--well); color: var(--ink); }
+.gear-lever button:hover { background: var(--well-hover); }
+.gear-lever button:disabled:hover { background: var(--well); }
+/* while the route locks in, the paces wait: dimmed once and still readable (the study build dims them twice over) */
+.speed-dock.is-preparing .gear-legend, .speed-dock.is-preparing .gear-lever, .speed-dock.is-preparing > .primary-button { opacity: 1; }
+.gear-lever button:disabled { opacity: .6; filter: none; }
+.gear-lever button b { border-color: var(--line-strong); border-radius: var(--r-xs); color: var(--muted); font-size: 13px; }
+.gear-lever button strong { font-size: 16px; }
+.gear-lever button small { color: var(--dim); font-size: 12px; }
+.gear-lever button[aria-checked="true"] { border-color: var(--ink); background: var(--well-on); box-shadow: inset 0 0 0 1px var(--ink); }
+.gear-lever button[aria-checked="true"] b { border-color: var(--solid); background: var(--solid); color: var(--on-solid); }
+.gear-meter i, .gear-meter em { height: 4px; }
+.gear-meter i { background: var(--ink); }
+.gear-meter em { background: var(--red-mark); opacity: 1; }
+
+/* ---------- Result ---------- */
+.result-card h2 { font-size: 23px; }
+.result-grid article { border-color: var(--line-strong); border-radius: var(--r-s); background: var(--well); }
+.result-grid span { color: var(--dim); font-size: 12px; }
+.result-grid strong { font-size: 16px; }
+/* a late order, an accident: red words, on a well dense enough to carry them, under a red rule */
+.result-grid article:has(.is-bad) { border-color: var(--red-mark); background: var(--well-dense); box-shadow: inset 0 2px 0 var(--red-mark); }
+.result-grid strong.is-bad { color: var(--red); }
+.result-grid .late-income-loss { color: var(--red); font-size: 12px; font-weight: 500; }
+.incident-consequences { border-color: var(--red-mark); border-radius: var(--r-s); background: var(--well-dense); }
+.incident-consequences > span { color: var(--red); font-size: 12px; }
+.incident-consequences strong { border-color: var(--red-mark); border-radius: var(--r-xs); background: none; color: var(--red); font-size: 14px; }
+
+.reward-burst { gap: 4px; padding: 12px 26px 13px; border-radius: var(--r-s); text-shadow: none; }
+.reward-burst span { color: var(--dim); font-size: 12px; }
+.reward-burst strong { color: var(--ink); }
+.reward-burst em { border-color: var(--red-mark); border-radius: var(--r-xs); background: var(--red-mark); color: #fff; font-size: 13px; }
+
+/* ---------- Start: a frosted pane the height of the picture, the street clear beside it ---------- */
+.start-screen { background: none; }
+.start-screen::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; border-right: 1px solid var(--edge-in); background: var(--grain) 0 0 / 96px, var(--pane);
+  -webkit-backdrop-filter: var(--pane-fx); backdrop-filter: var(--pane-fx); box-shadow: 1px 0 0 var(--edge-out); }
+.start-copy { position: relative; max-width: min(30vw, 460px); }
+.start-copy h1 { color: var(--ink); }
+.start-copy p { color: var(--muted); }
+.start-copy > small { color: var(--dim); font-size: 13px; }
+.start-goal { padding: 13px 18px 14px; animation: none; }
+.start-goal span, .start-goal small { color: var(--dim); font-size: 12px; }
+.start-goal strong { color: var(--ink); }
+
+/* ---------- Modals: the whole street behind frosted glass, the card on it ---------- */
+.modal-layer { background: var(--veil); -webkit-backdrop-filter: var(--veil-fx); backdrop-filter: var(--veil-fx); }
+.briefing-card, .break-card, .summary-card, .notebook-tutorial-card { border: 1px solid var(--edge-in); border-radius: 14px; background: var(--grain) 0 0 / 96px, var(--card); box-shadow: 0 0 0 1px var(--edge-out), var(--lift); color: var(--ink); }
+.briefing-card > p, .break-card > p, .summary-card > p, .notebook-tutorial-card > p { color: var(--muted); font-size: 15px; }
+.step-progress { color: var(--dim); font-size: 12px; }
+.step-progress i { background: var(--track); }
+.step-progress b { background: var(--ink); }
+.briefing-visual article, .break-bonus, .summary-grid article, .notebook-tutorial-rules article { border-color: var(--line-strong); border-radius: var(--r-s); background: var(--well); }
+.briefing-visual article span, .briefing-visual article small, .break-bonus span, .break-bonus small, .summary-grid span { color: var(--dim); font-size: 12.5px; letter-spacing: .04em; }
+.briefing-visual article strong { font-size: 16px; }
+.briefing-visual article small { color: var(--muted); font-size: 13px; letter-spacing: 0; }
+.briefing-store-flow { border-color: var(--line-strong); border-radius: var(--r-xs); background: none; }
+.briefing-store-symbol b, .briefing-next-store em { color: var(--dim); font-size: 12px; }
+.briefing-group-track::before { background: var(--line-strong); }
+.briefing-group-track i { border-color: var(--solid); background: var(--solid); color: var(--on-solid); font-size: 11px; }
+.break-bonus { animation: none; }
+.break-bonus strong { color: var(--ink); }
+.break-bonus.is-missed strong { color: var(--red); }
+.break-bonus.is-missed { background: var(--well-dense); }
+.summary-actions button { border-color: var(--line-strong); border-radius: var(--r-s); color: var(--ink); }
+.coach-card { border-radius: var(--r); box-shadow: 0 0 0 1px var(--red-mark), var(--lift); }
+.coach-card h2 { font-size: 19px; }
+.coach-card p { color: var(--muted); font-size: 14px; }
+.tutorial-focus { outline: 2px solid var(--red-mark) !important; }
+.notebook-tutorial-page { border-color: var(--line-strong); border-radius: var(--r-s); background: var(--well-dense); color: var(--ink); }
+.notebook-tutorial-page::before { background: var(--solid); color: var(--on-solid); font-size: 11px; }
+.notebook-tutorial-page small { color: var(--dim); font-size: 12px; }
+.notebook-tutorial-page > i { background: var(--line-strong); }
+.notebook-tutorial-page p { color: var(--ink); }
+.notebook-tutorial-page p + p { color: var(--muted); }
+.notebook-tutorial-page .history-fact-symbol { border-color: var(--line-strong); color: var(--ink); }
+.notebook-tutorial-rules b { color: var(--ink); font-size: 14px; }
+.notebook-tutorial-rules span { color: var(--muted); font-size: 13px; }
+
+/* ---------- the shell's own pieces ---------- */
+.shell-back { padding: 7px 12px 6px; border-radius: var(--r-s); font-size: 12.5px; }
+.shell-back:hover, .shell-back:focus-visible { background: var(--solid); color: var(--on-solid); }
+.fallback { padding: 9px 16px; border-radius: var(--r-s); }
+
+@keyframes glass-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes glass-from-left { from { transform: translateX(-14px); } to { transform: none; } }
+@keyframes glass-from-right { from { transform: translateX(14px); } to { transform: none; } }
+@keyframes glass-pop { 0% { transform: scale(.8); } 55% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+/* ---------- a phone ---------- */
+/* ---------- Low windows ---------- */
+/* A laptop gives a page some 620 to 760 px of height (1366 x 768 leaves about 650). No pane may lie over another there
+   (fit_check.py walks the practice shift at such sizes, in both languages).
+   The dock at the shop gives up some of its air, so that it ends below the notes even when a long note takes two lines. */
+@media (min-width: 761px) and (max-height: 759.98px) {
+  .decision-dock { padding: 16px 24px 18px; }
+  .time-glance { margin-top: 12px; }
+  .route-actions { margin-top: 12px; padding-top: 12px; }
+}
+/* lower still, in a window too narrow for the dock to stand clear of the notes' column: the dock stands to their right */
+@media (min-width: 1000px) and (max-width: 1519.98px) and (max-height: 719.98px) {
+  .decision-dock { left: auto; right: 22px; transform: none; width: min(880px, calc(100vw - 340px)); animation-name: panel-rise-right; }
+}
+/* a window both low and narrow (under 1000 px wide: no room beside the notes): while the notes show, the dock keeps the
+   middle, ends below them and scrolls inside itself, as the study build has it on a phone */
+@media (min-width: 761px) and (max-width: 999.98px) and (max-height: 719.98px) {
+  .pomdp-game:has(.rider-notebook:not(.is-hidden)) .decision-dock { max-height: calc(100dvh - 356px); overflow: auto; }
+}
+/* the pace panel, tighter: it ends below the customer's message */
+@media (min-width: 761px) and (max-height: 699.98px) {
+  .speed-dock { padding: 14px 20px 16px; }
+  .speed-heading p { margin-bottom: 8px; }
+  .gear-lever button { min-height: 48px; padding-top: 6px; padding-bottom: 6px; }
+  .speed-dock > .primary-button { margin-top: 10px; min-height: 42px; }
+}
+/* the coach's card while the pace is chosen: left of the pace panel (which begins 458 px from the right edge) and below
+   the chip, over neither; with a customer's message up, below the message as in the study build */
+@media (min-width: 761px) and (max-width: 1379.98px) {
+  .pomdp-game:has(.speed-dock:not(.is-hidden)) .coach-card { left: auto; right: 466px; top: 146px; transform: none; width: min(440px, calc(100vw - 476px)); }
+  .pomdp-game.has-customer-message:has(.speed-dock:not(.is-hidden)) .tutorial-coach .coach-card { top: 205px; }
+}
+/* a narrow window (a tablet lying down, a small window): the customer's message and the coach's card begin to the right
+   of the chip, where in a wider window they stand in the middle clear of it */
+@media (min-width: 761px) and (max-width: 1139.98px) {
+  /* the message keeps the study build's own way of standing in the middle (its entry animation holds translate(-50%)):
+     the middle is moved to the middle of the room right of the chip */
+  .customer-message-card { left: calc(50% + 148px); width: min(520px, calc(100vw - 340px)); }
+  .coach-card { left: 318px; transform: none; width: min(440px, calc(100vw - 340px)); }
+}
+
+@media (max-width: 760px) {
+  :root { --r: 10px; --r-s: 7px; --pane-fx: blur(11px) saturate(2.4) contrast(.366) brightness(1.459); }
+  html[data-glass="smoke"] { --pane-fx: blur(11px) saturate(2.6) contrast(.415) brightness(.724); }
+  .objective-chip { min-width: 0; gap: 3px; padding: 9px 11px 10px; }
+  .objective-chip strong { font-size: 14.5px; }
+  .status-strip { gap: 10px; padding: 9px 10px 10px; }
+  .capacity-cells i { width: 8px; }
+  .income-status strong { font-size: 16px; }
+  /* the HUD's left chip stands a few pixels taller here than in the study build: what hangs under it moves down with it */
+  .rider-notebook { top: 94px; width: auto; }
+  .customer-message-card { top: 94px; }
+  .coach-card { top: 96px; }
+  .pomdp-game.has-customer-message .tutorial-coach:not(.is-notebook-coach) .coach-card { top: 186px; }
+  .tutorial-coach.is-notebook-coach .coach-card { top: 198px; }
+  .notebook-page { padding: 9px 12px 10px; }
+  .notebook-tab { top: 8px; right: 9px; }
+  .notebook-page strong { font-size: 14px; }
+  .notebook-page p, .notebook-page em { font-size: 12.5px; }
+  .notebook-rule { margin: 3px 0; }
+  .decision-copy h1 { font-size: 22px; }
+  .decision-copy p { max-width: none; font-size: 12.5px; }
+  .time-glance { margin-top: 12px; }
+  .route-actions { margin-top: 10px; padding-top: 10px; }
+  .route-actions small { font-size: 12.5px; }
+  .speed-dock { width: calc(100vw - 20px); }
+  .speed-heading h2 { font-size: 20px; }
+  .customer-message-card strong { font-size: 15px; }
+  .start-screen::before { inset: auto 0 0 0; width: auto; height: 54%; border-right: 0; border-top: 1px solid var(--edge-in); box-shadow: 0 -1px 0 var(--edge-out); }
+  .start-copy { max-width: none; }
+  .coach-card p { font-size: 13px; }
+  .briefing-card > p, .break-card > p, .summary-card > p, .notebook-tutorial-card > p { font-size: 14px; }
+}
+
+/* ---------- where glass cannot be had, or is not wanted: the same panes, nearly solid ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --pane: rgba(246, 247, 244, .93); --pane-dense: rgba(248, 249, 246, .96); --veil: rgba(238, 240, 237, .8); }
+  html[data-glass="smoke"] { --pane: rgba(20, 23, 26, .93); --pane-dense: rgba(20, 23, 26, .96); --veil: rgba(10, 12, 14, .8); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --pane: rgba(246, 247, 244, .95); --pane-dense: rgba(248, 249, 246, .97); --veil: rgba(238, 240, 237, .85); --pane-fx: none; --veil-fx: none; }
+  html[data-glass="smoke"] { --pane: rgba(20, 23, 26, .95); --pane-dense: rgba(20, 23, 26, .97); --veil: rgba(10, 12, 14, .85); --pane-fx: none; --veil-fx: none; }
+}
+
+/* ---------- English edition ---------- */
+/* html[lang="en"] is set by shell/i18n.js before the page is parsed; nothing below touches the Chinese edition.
+   English runs about twice the length of the Chinese it stands for. The rule kept here: a pane gets wider, not taller.
+   On the wide screen every pane stays within about a tenth of its Chinese height and no pane lies over another
+   (en_check.py measures both against the Chinese edition); on a phone, where there is no width to give, lines are
+   let wrap and the panes grow downward.
+
+   Faces. A Chinese face first in the stack sets ’ “ ” a full square wide, so Latin faces lead; the Chinese ones stay
+   behind them for any name left in Chinese. Numbers keep the mono face the skin gives them: "Glass Digits" is that
+   face cut down to the digits and + / ¥ −, so a label such as "round 1/6" has its words in the text face and its
+   figures in mono, as the Chinese labels do. */
+@font-face { font-family: "Glass Digits"; unicode-range: U+0030-0039, U+002B, U+002F, U+00A5, U+2212;
+  src: local("Cascadia Mono"), local("Cascadia Mono Regular"), local("CascadiaMono-Regular"), local("IBM Plex Mono"), local("IBMPlexMono"), local("Consolas"),
+    local("SFMono-Regular"), local("Menlo-Regular"), local("Menlo Regular"), local("Roboto Mono"), local("DejaVu Sans Mono"); }
+html[lang="en"] {
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, "Noto Sans", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  --font-num: "Glass Digits", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif;
+}
+/* labels: lower-case Latin wants less air between its letters than Chinese does */
+html[lang="en"] .eyebrow { letter-spacing: .05em; }
+html[lang="en"] .feedback-card small, html[lang="en"] .glance-legend { letter-spacing: .04em; }
+html[lang="en"] .capacity-status > span, html[lang="en"] .income-status > span, html[lang="en"] .customer-message-card small, html[lang="en"] .notebook-tab { letter-spacing: .03em; }
+html[lang="en"] .objective-chip small, html[lang="en"] .notebook-page small, html[lang="en"] .objective-chip .store-progress > span:first-child, html[lang="en"] .store-progress > small { letter-spacing: .01em; }
+
+/* the opening screen: the name on one line, the paragraph a size down so it stays at four lines */
+html[lang="en"] .start-copy h1 { font-size: clamp(44px, 4.8vw, 60px); letter-spacing: -.03em; }
+html[lang="en"] .start-copy p { font-size: clamp(14px, 1.21vw, 16px); }
+/* the rider's notes: "Last time:" and "Before that:" take the same room, so the two lines start together */
+html[lang="en"] .history-fact-lead { min-width: 5.2em; }
+/* the paces: the name's column a little wider, the legend moved with it */
+html[lang="en"] .gear-lever button { grid-template-columns: 28px 60px 1fr; }
+html[lang="en"] .gear-legend { margin-left: 104px; }
+/* the briefing's small diagram: its two labels on one line each, in columns as wide as they are */
+html[lang="en"] .briefing-store-flow { grid-template-columns: auto minmax(0, 1fr) auto; }
+html[lang="en"] .briefing-store-symbol b, html[lang="en"] .briefing-next-store em { white-space: nowrap; }
+/* the tag on the page about the notes (its words are set in shell.css) */
+html[lang="en"] .notebook-tutorial-page::before { right: -34px; top: 24px; font-size: 12px; }
+
+@media (min-width: 761px) {
+  /* top left: wide enough for the longest line it shows while riding ("Deliver the one in hand first · River View Terrace") */
+  html[lang="en"] .objective-chip { min-width: 300px; }
+  /* the notes: wide enough for "Before that: Not ready on return, waited again" on one line, with a tenth to spare for
+     a face that sets it wider (a second line would push the pane down onto the dock on a 720 px screen) */
+  html[lang="en"] .rider-notebook { width: 360px; }
+  /* at the shop: what the rider remembers goes up beside "At the shop", the question takes the whole width on one line;
+     the two choices' names get a column that holds "Deliver the one in hand first" */
+  html[lang="en"] .decision-copy { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; }
+  html[lang="en"] .decision-copy .eyebrow { grid-column: 1; grid-row: 1; }
+  html[lang="en"] .decision-copy p { grid-column: 2; grid-row: 1; justify-self: end; max-width: none; padding: 0; text-align: right; }
+  html[lang="en"] .decision-copy h1 { grid-column: 1 / -1; grid-row: 2; }
+  html[lang="en"] .route-actions button { grid-template-columns: 34px 208px 1fr; }
+  /* the cards that pass: one line where the Chinese has one. The two in the top middle stop short of the panes in the
+     corners (the left chip ends 322 px in), and give way as the window narrows */
+  html[lang="en"] .customer-message-card { width: min(620px, max(360px, calc(100vw - 664px))); }
+  html[lang="en"] .coach-card { width: min(580px, max(440px, calc(100vw - 664px))); }
+  /* while the pace is chosen the coach's card stands left of the pace dock (which begins 458 px from the right edge)
+     and below the chip, over neither; with a customer's message up, below the message as in the study build */
+  html[lang="en"] .pomdp-game:has(.speed-dock:not(.is-hidden)) .coach-card { left: auto; right: 466px; top: 146px; transform: none; width: min(580px, calc(100vw - 476px)); }
+  html[lang="en"] .pomdp-game.has-customer-message:has(.speed-dock:not(.is-hidden)) .tutorial-coach .coach-card { top: 205px; }
+  html[lang="en"] .travel-prompt { width: min(480px, calc(100vw - 32px)); }
+  html[lang="en"] .feedback-card { width: min(500px, calc(100vw - 32px)); }
+  html[lang="en"] .result-card { width: min(640px, calc(100vw - 44px)); }
+  /* the cards over the veil */
+  html[lang="en"] .briefing-card, html[lang="en"] .notebook-tutorial-card { width: min(920px, calc(100vw - 32px)); }
+  html[lang="en"] .notebook-tutorial-layout { grid-template-columns: minmax(260px, 1fr) 1fr; }
+}
+/* from 1360 px the study build moves the notes to the lower right, beside the dock. The English notes are too wide to
+   stand there until the window is 1664 px (the dock's 880 px in the middle, the notes and their margins either side):
+   up to that width they stay under the chip, as on narrower wide screens */
+/* a low window: the dock stands to the right of the notes (360 px wide in English), in windows up to 1668 px wide */
+@media (min-width: 1000px) and (max-width: 1667.98px) and (max-height: 719.98px) {
+  html[lang="en"] .decision-dock { left: auto; right: 22px; transform: none; width: min(880px, calc(100vw - 416px)); animation-name: panel-rise-right; }
+}
+/* a narrow window: the message and the coach's card begin to the right of the chip, which is 300 px wide here */
+@media (min-width: 761px) and (max-width: 1139.98px) {
+  html[lang="en"] .customer-message-card { left: calc(50% + 156px); width: min(620px, calc(100vw - 356px)); }
+  html[lang="en"] .coach-card { left: 334px; width: min(580px, calc(100vw - 356px)); }
+}
+@media (max-width: 760px) {
+  html[lang="en"] .start-copy h1 { font-size: 52px; }
+  /* the goal: its one line is as wide as the screen, so it stands under the way back, not beside it */
+  html[lang="en"] .start-goal { top: max(58px, calc(env(safe-area-inset-top) + 42px)); max-width: calc(100vw - 28px); }
+  /* the coach's card and the pace dock under it, each a little tighter: the card ends above the dock, as in Chinese */
+  html[lang="en"] .coach-card { padding-top: 12px; padding-bottom: 12px; }
+  html[lang="en"] .coach-card h2 { font-size: 17px; }
+  html[lang="en"] .coach-card p { margin-bottom: 11px; line-height: 1.5; }
+  html[lang="en"] .coach-card .primary-button { min-height: 40px; }
+  html[lang="en"] .gear-lever button { min-height: 52px; }
+  html[lang="en"] .speed-heading p { margin-bottom: 10px; }
+  /* on the road: what is being done, and under it what comes next, each on its own line */
+  html[lang="en"] .travel-prompt div { display: grid; gap: 1px; }
+  /* the whole shift has fourteen units of capacity, and beside them the chip has no room for "Shop: North Gate Rice
+     Bowls" or its progress line. From nine units on: smaller units, the income under them instead of beside them */
+  html[lang="en"] .status-strip:has(.capacity-cells i:nth-child(9)) { flex-direction: column; align-items: stretch; gap: 6px; }
+  html[lang="en"] .capacity-cells:has(i:nth-child(9)) { gap: 2px; }
+  html[lang="en"] .capacity-cells:has(i:nth-child(9)) i { width: 5px; }
+  html[lang="en"] .status-strip:has(.capacity-cells i:nth-child(9)) .income-status { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0 0; border-left: 0; border-top: 1px solid var(--line); }
+}
