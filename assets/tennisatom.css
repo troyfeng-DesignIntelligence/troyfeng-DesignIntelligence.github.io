@@ -98,7 +98,7 @@ html:lang(zh) .page-tennisatom main :is(.tp-title, .blk) { font-weight: 900; let
 .opp .cause b { color: var(--ink); }
 .opp .k { margin-right: 8px; font-size: 11.5px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
 .opp .to .k { color: var(--ink); }
-.opp-ph { width: 150px; }
+.opp-ph { width: 144.5px; }   
 .opp-ph.hand { width: 194px; margin-right: -24px; }   
 .roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 14px; align-items: stretch; }
 .grp { padding: 16px 18px 12px; border-radius: 10px; background: var(--tint); }
@@ -281,7 +281,7 @@ html:lang(zh) .page-tennisatom main :is(.tp-title, .blk) { font-weight: 900; let
   .tp .gen li { grid-template-columns: 24px 5.2em minmax(0, 1fr); }
   .gen li .tool { grid-column: 2 / -1; }
   .opp { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
-  .opp-ph { width: 140px; }
+  .opp-ph { width: 134px; }   
   .opp-ph.hand { width: 180px; }
   .essay ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .trio { flex-wrap: wrap; row-gap: 16px; }
