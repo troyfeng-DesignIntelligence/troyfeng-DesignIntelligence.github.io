@@ -3,9 +3,10 @@
 @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2"); }
 @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap; src: url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); }
 @font-face { font-family: "PW Song"; font-weight: 400 700; font-display: swap; src: url(fonts/pw-song-500.woff2) format("woff2"); }
-.page-piano-wharf { --paper: #f4f3ef; --ink: #141418; --ink-2: #6a6a64; --pw-ink30: #9a9a93; --rule: #b7b7b0; --pw-text: #26262a;
+html:has(body.page-piano-wharf) { overflow-x: clip; }
+.page-piano-wharf { --paper: #f4f3ef; --ink: #141418; --ink-2: #6a6a64; --pw-ink30: #787870; --rule: #b7b7b0; --pw-text: #26262a;
   --pw-mono: "DM Mono", ui-monospace, "Cascadia Mono", var(--cjk), monospace; --pw-voice: "Cormorant Garamond", "PW Song", "Noto Serif SC", serif;
-  --pw-left: 560px; background: var(--paper); }
+  --pw-left: 560px; background: var(--paper); overflow-x: clip; }
 .page-piano-wharf :where(p, li, figcaption) { text-wrap: pretty; }
 .page-piano-wharf h2 { text-wrap: balance; }
 html:lang(en) .page-piano-wharf { word-break: keep-all; }
@@ -32,15 +33,16 @@ html:lang(en) .page-piano-wharf { word-break: keep-all; }
 .pw-sw { position: absolute; width: 0; border-left: 1px dashed var(--rule); }
 .pw-swl { position: absolute; font-size: 12.5px; color: var(--ink-2); }
 .pw-ax { position: absolute; left: 0; transform: translateY(-50%); font-size: 12.5px; color: var(--ink-2); }
-.pw-lead { position: absolute; height: 0; border-top: 1px solid var(--rule); }
-.pw-ch { position: absolute; transform: translateY(-9px); font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+.pw-lead { position: absolute; height: 0; border-top: 1px solid var(--rule); transition: border-color .25s ease; }
+.pw-lead.on { border-top-color: var(--ink); }
+.pw-ch { position: absolute; transform: translateY(-9px); font-size: 12.5px; line-height: 1.4; color: var(--ink-2); transition: color .25s ease; }
+.pw-ch.on { color: var(--ink); }
 .pw-ch b { font-weight: 500; color: var(--ink); }
 .pw-ch .pw-m { margin-left: .9em; }
 .pw-ch .pw-cd { display: block; letter-spacing: .08em; }
 html:lang(zh) .pw-ch .pw-cd { font-size: 13.5px; letter-spacing: .06em; }
-.pw-head { position: absolute; left: max(7.429%, 52px); right: 34.571%; height: 0; border-top: 1.5px solid var(--ink); transition: top .6s cubic-bezier(.4, 0, .2, 1); pointer-events: none; }
-.pw-day button { position: absolute; left: 0; width: 66%; padding: 0; border: 0; background: none; cursor: pointer; }
-.pw-day button:hover, .pw-day button:focus-visible { background: rgba(20, 20, 24, .05); outline: none; }
+.pw-head { position: absolute; left: max(7.429%, 52px); right: 34.571%; height: 0; border-top: 1.5px solid var(--ink); pointer-events: none; }
+.pw-day.pw-auto .pw-head { transition: top .6s cubic-bezier(.4, 0, .2, 1); }
 .pw-wallbox { margin-top: 96px; }
 .pw-scroll { overflow-x: auto; }
 .pw-live { position: relative; width: 100%; min-width: 820px; container-type: inline-size; aspect-ratio: 16 / 9; overflow: hidden; background: var(--paper);
@@ -81,8 +83,8 @@ html:lang(zh) .pw-ch .pw-cd { font-size: 13.5px; letter-spacing: .06em; }
 .pw-sh h2 { grid-column: 2; font: italic 400 clamp(34px, 3.4vw, 50px)/1.15 var(--pw-voice); }
 .pw-sh .pw-le { grid-column: 2; max-width: 34em; margin-top: 22px; font-size: 18px; line-height: 1.8; color: var(--pw-text); }
 html:lang(zh) .page-piano-wharf .pw-sh h2 { font: 500 clamp(30px, 3vw, 44px)/1.3 "PW Song", "Noto Serif SC", "Songti SC", serif; word-break: keep-all; overflow-wrap: anywhere; }
-.pw-type { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); column-gap: 72px; align-items: end; margin-top: 120px; }
-.page-piano-wharf .pw-poster img { display: block; width: 100%; height: auto; background: none; }
+.pw-type { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); column-gap: 72px; align-items: center; margin-top: 72px; }
+.page-piano-wharf .pw-poster img { display: block; width: 100%; height: auto; background: none; border: 1px solid rgba(20, 20, 24, .11); }
 .page-piano-wharf .pw-poster figcaption { max-width: 30em; margin-top: 12px; font-size: 14.5px; line-height: 1.65; color: var(--ink-2); }
 .pw-voice { font: italic 400 34px/1.2 var(--pw-voice); }
 .pw-note { max-width: 30em; margin-top: 22px; font-size: 18px; line-height: 1.8; color: var(--pw-text); }
@@ -110,12 +112,15 @@ html:lang(zh) .page-piano-wharf .pw-sh h2 { font: 500 clamp(30px, 3vw, 44px)/1.3
 html:lang(zh) .pw-fine { font-size: 12.5px; }
 html:lang(zh) .page-piano-wharf :is(.pw-lede, .pw-le, .pw-note, .pw-motion) { line-height: 1.9; }
 .page-piano-wharf :where(dd, .pw-key span, .pw-map span) { text-wrap: pretty; }
-html:lang(zh) .page-piano-wharf :is(.pw-facts dd, .details div + div dd, .pw-cd, .pw-key span, .pw-map div > span, .pw-site figcaption) { word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(zh) .page-piano-wharf :is(.pw-facts dd, .pw-cd, .pw-key span, .pw-map div > span, .pw-site figcaption) { word-break: keep-all; overflow-wrap: anywhere; }
 html:lang(zh) .page-piano-wharf :is(.pw-lab, .pw-facts dt, .pw-play) { font-size: 13.5px; letter-spacing: .06em; }
 html:lang(zh) .page-piano-wharf :is(.pw-key b, .pw-iter figcaption b) { font-size: 13.5px; letter-spacing: .04em; }
 html:lang(zh) .pw-read span:last-child { font-size: 13.5px; letter-spacing: .06em; }
 html:lang(zh) .pw-read b { font-size: 12.5px; letter-spacing: .14em; }
-html:lang(zh) .pw-facts div { line-height: 1.75; }
+html:lang(zh) .pw-facts div { grid-template-columns: 3.8em minmax(0, 1fr); line-height: 1.75; }
+html:lang(zh) .page-piano-wharf .facts div { grid-template-columns: 3.8em minmax(0, 1fr); }
+html:lang(zh) .page-piano-wharf .pw-map div { grid-template-columns: 7.5em 10.5em minmax(0, 1fr); }
+html:lang(zh) .page-piano-wharf .pw-motion { margin-left: calc(7.5em + 24px); }
 html:lang(zh) .pw-facts dt { line-height: 2; }
 html:lang(zh) .page-piano-wharf :is(.pw-cap, .pw-poster figcaption, .pw-iter figcaption, .pw-key li) { line-height: 1.75; }
 .pw-map div > span:last-child { max-width: 36em; }
@@ -131,14 +136,14 @@ html:lang(zh) .page-piano-wharf :is(.pw-cap, .pw-poster figcaption, .pw-iter fig
   .pw-sh h2 { margin-top: 14px; }
   .pw-type { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
   .pw-type .pw-poster { max-width: 420px; }
-  .pw-map div { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
-  .pw-motion { margin-left: 0; }
+  .pw-map div, html:lang(zh) .page-piano-wharf .pw-map div { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .pw-motion, html:lang(zh) .page-piano-wharf .pw-motion { margin-left: 0; }
   .pw-iter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pw-dayimg { width: 100%; }
 }
 @media (max-width: 640px) {
   .pw-ch .pw-cd { display: none; }
-  .pw-facts div { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }   
+  .pw-facts div, html:lang(zh) .pw-facts div { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }   
   .pw-facts dd { margin-left: 0; }
   .pw-iter { grid-template-columns: minmax(0, 1fr); }
   .pw-key { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }

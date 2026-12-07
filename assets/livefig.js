@@ -177,7 +177,9 @@
         return;
       }
       case 'wipe':
-        it.clip.r.setAttribute('width', p >= 1 ? it.box.width + 8 : Math.max(0, p * (it.box.width + 8)));
+        if (p >= 1) { it.clip.g.removeAttribute('clip-path'); return; }
+        if (!it.clip.g.hasAttribute('clip-path')) it.clip.g.setAttribute('clip-path', `url(#${it.clip.cp.id})`);
+        it.clip.r.setAttribute('width', Math.max(0, p * (it.box.width + 8)));
         return;
       default:
     }
@@ -204,6 +206,17 @@
   };
   const play = (svg) => {
     const items = svg.lfItems;
+    for (const it of items) {
+      if (it.clip) {
+        try {
+          const b = it.el.getBBox();
+          it.box = b;
+          it.clip.r.setAttribute('x', b.x - 4);
+          it.clip.r.setAttribute('y', b.y - 4);
+          it.clip.r.setAttribute('height', b.height + 8);
+        } catch (e) {  }
+      }
+    }
     const end = Math.max(0, ...items.filter((i) => i.k !== 'follow').map((i) => i.t + i.d));
     const t0 = performance.now();
     const frame = (now) => {

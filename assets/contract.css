@@ -12,7 +12,7 @@ html:lang(zh) .page-30-minutes-contract .mc-tr { display: none; }
 html:lang(zh) .page-30-minutes-contract .mc-zh-t { display: inline; }
 .page-30-minutes-contract .mc-marks.mc-m-zh, html:lang(zh) .page-30-minutes-contract .mc-marks.mc-m-en { display: none; }      
 html:lang(zh) .page-30-minutes-contract .mc-marks.mc-m-zh { display: block; }
-@font-face { font-family: "Contract Song"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(fonts/contract-song-500.woff2) format("woff2"); }
+@font-face { font-family: "Contract Song"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/contract-song-500.woff2) format("woff2"); }
 @font-face { font-family: "Contract Hei"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/contract-hei-400.woff2) format("woff2"); }
 @font-face { font-family: "Contract Hei"; font-style: normal; font-weight: 600 700; font-display: swap; src: url(fonts/contract-hei-600.woff2) format("woff2"); }
 html:lang(zh) .page-30-minutes-contract main {
@@ -60,6 +60,7 @@ html:lang(zh) .mc-head h2 { max-width: 23em; font-weight: 700; font-size: clamp(
 .page-30-minutes-contract .mc-h.in { margin: 0 0 14px; padding-top: 0; border-top: 0; }
 html:lang(zh) .page-30-minutes-contract .mc-h { font-weight: 700; font-size: 19px; letter-spacing: .01em; }
 .mc-tx { max-width: 38em; font-size: 17px; line-height: 1.6; text-wrap: pretty; }
+.page-30-minutes-contract :where(.mc-learn p, .mc-ui-rows dd, .details dd, .facts dd, .mc-abc2 .tx, .mc-courier > p) { text-wrap: pretty; }
 .mc-tx + .mc-tx { margin-top: 14px; }
 .mc-bg > .mc-tx { max-width: 30em; font-size: 20px; line-height: 1.6; }      
 html:lang(zh) .mc-bg > .mc-tx { line-height: 1.8; }
@@ -147,7 +148,9 @@ html:lang(zh) .mc-q p:first-child { font-style: normal; line-height: 1.6; }
 .mc-twice { margin: 0; }
 .page-30-minutes-contract .mc-twice figcaption { margin-top: 8px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
 .mc-fid .mc-lead { margin-bottom: 20px; font-size: 15px; color: var(--ink-2); }
-.page-30-minutes-contract .mc-fid .whole img.mc-en { max-width: 1040px; }
+.page-30-minutes-contract .mc-fid svg.mc-fid-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mc-fid-svg .f-san { font-family: var(--sans); }
+.mc-fid-svg .f-ser { font-family: var(--serif); }
 .mc-layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--rule); }
 html .page-30-minutes-contract .mc-layers img.mc-en, html:lang(zh) .page-30-minutes-contract .mc-layers img.mc-zh { display: none !important; }   
 .mc-layers .t { font-weight: 600; font-size: 16px; }

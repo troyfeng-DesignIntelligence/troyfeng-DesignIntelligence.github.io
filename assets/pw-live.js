@@ -228,29 +228,64 @@
     var day = document.querySelector('[data-pw-day]'), head = day && day.querySelector('.pw-head');
     var readEl = document.querySelector('[data-pw-read]'), loudEl = document.querySelector('[data-pw-loudest]');
     var playBtn = document.querySelector('[data-pw-play]'), hourEl = document.querySelector('[data-pw-hour]');
-    var hour = 0, timer = null;
+    var hour = 0, timer = null, raf = 0;
+    var chEls = day ? Array.prototype.slice.call(day.querySelectorAll('[data-ch]')) : [];
+    var chHours = Array.from(new Set(chEls.map(function (el) { return +el.getAttribute('data-ch'); }))).sort(function (a, b) { return a - b; });
+    var topPct = head ? parseFloat(head.getAttribute('data-top')) : 2.264;
+    var botPct = head ? parseFloat(head.getAttribute('data-bot')) : 97.736;
     wall.onRec(function (s) { if (loudEl) loudEl.textContent = s; });
-    function set(h) {
-      hour = h;
-      wall.setTide(tide[h], h);
-      var txt = (h < 10 ? '0' : '') + h + ':00 · ' + tide[h].toFixed(2) + ' m';
-      if (readEl) readEl.textContent = 'GULANGYU · TIDE ' + tide[h].toFixed(2) + ' M · ' + (h < 10 ? '0' : '') + h + ':00';
-      if (hourEl) hourEl.textContent = txt;
-      if (head) head.style.top = head.getAttribute('data-y' + h);
-      if (day) day.querySelectorAll('[data-hour]').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-hour') === h); });
+    function markChapter(h) {
+      var active = chHours[0];
+      for (var i = 0; i < chHours.length; i++) if (chHours[i] <= h) active = chHours[i];
+      chEls.forEach(function (el) { el.classList.toggle('on', +el.getAttribute('data-ch') === active); });
     }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } if (playBtn) playBtn.classList.remove('on'); }
-    if (day) day.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-hour]'); if (!b) return;
-      stop(); set(+b.getAttribute('data-hour'));
-    });
+    function set(h, smoothP) {
+      var changed = h !== hour || smoothP === undefined;
+      hour = h;
+      if (changed) {
+        wall.setTide(tide[h], h);
+        var txt = (h < 10 ? '0' : '') + h + ':00 · ' + tide[h].toFixed(2) + ' m';
+        if (readEl) readEl.textContent = 'GULANGYU · TIDE ' + tide[h].toFixed(2) + ' M · ' + (h < 10 ? '0' : '') + h + ':00';
+        if (hourEl) hourEl.textContent = txt;
+        markChapter(h);
+      }
+      if (head) {
+        if (smoothP !== undefined) head.style.top = (topPct + smoothP * (botPct - topPct)).toFixed(3) + '%';
+        else head.style.top = head.getAttribute('data-y' + h);
+      }
+    }
+    function syncScroll() {
+      raf = 0;
+      if (timer || !day) return;
+      var rect = day.getBoundingClientRect();
+      var topDoc = rect.top + window.scrollY;
+      var startY = Math.max(0, topDoc - window.innerHeight * 0.25);
+      var endY = Math.max(startY + 200, topDoc + rect.height - window.innerHeight * 0.55);
+      var p = Math.max(0, Math.min(1, (window.scrollY - startY) / (endY - startY)));
+      set(Math.round(p * 23), p);
+    }
+    function onScroll() {
+      if (timer || raf) return;
+      raf = requestAnimationFrame(syncScroll);
+    }
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+      if (playBtn) playBtn.classList.remove('on');
+      if (day) day.classList.remove('pw-auto');
+    }
+    if (day && !STILL) {
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+    }
     if (playBtn) playBtn.addEventListener('click', function () {
       if (timer) { stop(); return; }
       wall.sound(); playBtn.classList.add('on');
-      if (hour >= 23) set(0);
+      if (day) day.classList.add('pw-auto');
+      set(0);
       timer = setInterval(function () { if (hour >= 23) { stop(); return; } set(hour + 1); }, 2500);
     });
     set(0);
+    if (!STILL) syncScroll();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 }());

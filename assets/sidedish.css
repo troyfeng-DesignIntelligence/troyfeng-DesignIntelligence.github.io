@@ -3,9 +3,10 @@
 @font-face { font-family: "Departure Mono"; font-weight: 400; font-display: swap; src: url(fonts/departure-mono-400.woff2) format("woff2"); }
 @font-face { font-family: "SD Mincho"; font-weight: 400; font-display: swap; src: url(fonts/sd-mincho-400.woff2) format("woff2"); }
 @font-face { font-family: "SD Punct"; font-weight: 400; font-display: swap; src: url(fonts/sd-punct-600.woff2) format("woff2"); }
+html:has(body.page-side-dish) { overflow-x: clip; }
 .page-side-dish {
   --paper: #0b0c0d; --ink: #dfe6e9; --ink-2: #8f9a9f; --rule: #25292b;
-  --sd-ink3: #5f696d; --sd-glow: #f4fbff; --sd-card: #ece6d8; --sd-card-ink: #1b1815;
+  --sd-ink3: #737f84; --sd-glow: #f4fbff; --sd-card: #ece6d8; --sd-card-ink: #1b1815;
   --sd-head: "IM Fell English", "SD Mincho", "SD Punct", Georgia, serif;
   --sd-label: "Departure Mono", var(--cjk), ui-monospace, monospace;
   color-scheme: dark;
@@ -87,19 +88,21 @@
 .sd-desk li span:last-child { display: block; margin-top: 2px; font-size: 14px; color: var(--ink-2); }
 .sd-close { display: grid; grid-template-columns: minmax(0, 1fr) 430px; column-gap: 32px; margin-top: 64px; align-items: end; }
 .sd-suit { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sd-suit img, .sd-course figure, .sd-angles img { border: 1px solid var(--rule); }
 .sd-suit figcaption { margin-top: 6px; font: 400 11px/1.6 var(--sd-label); letter-spacing: .06em; text-transform: uppercase; color: var(--sd-ink3); }
 .sd-course { display: grid; grid-template-columns: minmax(0, 860px) minmax(0, 1fr); column-gap: 40px; margin-top: 64px; align-items: end; }
 .sd-route { margin-top: 72px; color: var(--ink-2); }
 .sd-route svg { display: block; width: 100%; height: auto; }
 .sd-stops { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
-.sd-stops button { display: block; width: 100%; padding: 10px 0 4px; border: 0; border-top: 1px solid var(--rule); background: none; color: var(--sd-ink3);
-  font: 400 13.5px/1.45 var(--sans); text-align: left; cursor: pointer; }
+.sd-stops button { display: block; width: 100%; padding: 10px 0 4px; border: 0; border-top: 1px solid var(--rule); background: none; color: var(--ink-2);
+  font: 400 13.5px/1.45 var(--sans); text-align: left; cursor: pointer; transition: border-color .2s ease, color .2s ease; }
 .sd-stops button b { display: block; font: 400 11px/1.6 var(--sd-label); letter-spacing: .06em; color: var(--sd-glow); }
-.sd-stops button:hover span { color: var(--ink); }
+.sd-stops button:hover { border-top-color: var(--ink-2); }
+.sd-stops button:hover span { color: var(--sd-glow); }
 .sd-anglab { margin-top: 72px; }
 .sd-anglab span { color: var(--sd-glow); }
 .sd-angles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
-.sd-angles figcaption { margin-top: 7px; font-size: 12.5px; line-height: 1.45; color: var(--sd-ink3); }
+.sd-angles figcaption { margin-top: 7px; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
 .sd-angles figcaption b { margin-right: 6px; font: 400 11px/1 var(--sd-label); color: var(--sd-glow); }
 .sd-decided { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; row-gap: 26px; margin-top: 56px; max-width: 1100px; }
 .sd-decided b { display: block; font: 400 11px/1.6 var(--sd-label); letter-spacing: .08em; text-transform: uppercase; color: var(--sd-glow); }
@@ -110,7 +113,10 @@ html:lang(zh) .page-side-dish :is(.sd-lab, .sd-ck, .sd-facts dt, .sd-two li b, .
 html:lang(zh) .page-side-dish :is(.sd-mt, .sd-menu li b) { letter-spacing: .2em; }
 html:lang(zh) .page-side-dish .sd-menu li b { font-size: 12.5px; opacity: .7; }
 html:lang(zh) .page-side-dish :is(.sd-sh h2, .sd-two h3) { word-break: keep-all; overflow-wrap: anywhere; text-spacing-trim: trim-start; }
+html:lang(zh) .page-side-dish .sd-sh h2 { line-height: 1.22; }
+html:lang(zh) .page-side-dish .sd-me li span { line-height: 1.48; }
 html:lang(zh) .page-side-dish :is(.sd-lede, .sd-le, .sd-decided span) { line-height: 1.9; }
+html:lang(zh) .page-side-dish .facts div { grid-template-columns: 3.8em minmax(0, 1fr); }
 html:lang(zh) .sd-fine { font-size: 12.5px; }
 @media (max-width: 1100px) {
   .sd-close { grid-template-columns: minmax(0, 1fr) 340px; }

@@ -3,7 +3,7 @@
 .world-shade::before, .world-shade::after { display: none; }
 #downloadButton { display: none; }      /* nothing is collected on this page: there is no file to save */
 /* the way back: placed here; its look is given at no weight (:where), so each skin dresses it as its own */
-.shell-back { position: absolute; z-index: 9; left: 24px; bottom: 22px; font-weight: 500; line-height: 1.2; letter-spacing: .02em; text-decoration: none; }
+.shell-back { position: absolute; z-index: 21; left: 24px; bottom: 22px; font-weight: 500; line-height: 1.2; letter-spacing: .02em; text-decoration: none; }
 :where(.shell-back) { padding: 6px 10px 5px; border: 1px solid #101314; background: #f7f6f1; color: #101314; font-size: 12px; }
 :where(.shell-back:hover, .shell-back:focus-visible) { background: #101314; color: #f7f6f1; }
 /* a phone or a narrow window has no corner to spare while the game is on (the panels reach the edges): the way back

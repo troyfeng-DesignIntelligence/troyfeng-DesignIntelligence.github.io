@@ -46,7 +46,7 @@
 .fpd-principles span { grid-column: 2; margin-top: 6px; font-size: 14.5px; line-height: 1.6; color: var(--fpd-graphite); }
 .fpd-table { margin-top: 56px; }                                   
 .fpd-scroller { overflow-x: auto; }
-.fpd-scroller svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.fpd-scroller svg { display: block; width: 100%; height: auto; }
 .fpd-table figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
 .fpd-js .seg { opacity: 0; }
 .fpd-js.is-in .seg { opacity: 1; transition: opacity 520ms var(--fpd-ease) calc(var(--i) * 70ms); }
@@ -129,10 +129,12 @@
   .fpd-hero .m-s { stroke-dashoffset: 0; }
   .fpd-js .seg { opacity: 1; transition: none; }
 }
+html:has(body.page-fpd) { overflow-x: clip; }
 .page-fpd { overflow-x: clip; }
 .fpd-cover { position: relative; width: 100vw; margin: 24px 0 0 calc(50% - 50vw); height: clamp(520px, 58vw, 840px); overflow: hidden; background: var(--fpd-ink); }
+.fpd-cover::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(17, 17, 17, .58) 0%, rgba(17, 17, 17, .16) 36%, transparent 64%); }
 .page-fpd .fpd-cover > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; background: var(--fpd-ink); }
-.fpd-cover-in { position: absolute; left: var(--inset); right: var(--inset); bottom: clamp(28px, 4vw, 52px); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; color: var(--fpd-white); }
+.fpd-cover-in { position: absolute; z-index: 2; left: var(--inset); right: var(--inset); bottom: clamp(28px, 4vw, 52px); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; color: var(--fpd-white); }
 .fpd-cover .fpd-mark.rev { width: clamp(220px, 30vw, 440px); color: var(--fpd-white); }
 .fpd-cover-slogan { margin-top: 14px; font: italic 400 clamp(28px, 3.2vw, 46px)/1 var(--fpd-serif); }
 .fpd-cover-r { display: grid; justify-items: end; gap: 4px; text-align: right; font-size: 13.5px; line-height: 1.45; }
@@ -312,6 +314,8 @@ html:lang(en) .page-fpd { word-break: keep-all; }
 .fpd-go { white-space: nowrap; }
 .page-fpd .fpd-place div { max-width: 42em; }   
 html:lang(zh) .page-fpd :is(.fpd-label, .fpd-facts dt, .fpd-card dt, .fpd-stub dt, .fpd-go, .fpd-back a) { font-size: 13.5px; }
+html:lang(zh) .page-fpd .fpd-facts div { grid-template-columns: 5.2em minmax(0, 1fr); }
+html:lang(zh) .page-fpd .facts div { grid-template-columns: 3.8em minmax(0, 1fr); }
 @media (max-width: 900px) {
   .fpd-say .fpd-principles li, .fpd-say .fpd-principles li:nth-child(2), .fpd-say .fpd-principles li:nth-child(3) { grid-template-columns: 22px minmax(0, 1fr); }
 }

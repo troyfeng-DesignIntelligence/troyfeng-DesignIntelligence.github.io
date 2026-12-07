@@ -74,7 +74,7 @@
 .ww-last p:nth-child(1), .ww-last p:nth-child(4) { color: var(--ww-hi); }
 .ww-label { font: 500 11px/1.3 var(--ww-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-2); }
 .ww-frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 22px; }
-.page-wings-and-wires .ww-frames img { display: block; width: 100%; height: auto; border: 1px solid var(--ww-line); }
+.page-wings-and-wires .ww-frames img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9.5; object-fit: contain; background: #080808; border: 1px solid var(--ww-line); }
 .ww-madetx { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin-top: 36px; }
 .ww-madetx h3 { font: italic 400 22px/1.25 var(--ww-head); color: var(--ww-hi); }
 .ww-madetx p { max-width: 36em; margin-top: 10px; font: 400 16px/1.55 var(--ww-read); color: var(--ink); }
@@ -91,6 +91,8 @@ html:lang(zh) .page-wings-and-wires main .ww-s { font-weight: 400; }
 html:lang(zh) .page-wings-and-wires main .ww-h { line-height: 1.28; }
 html:lang(zh) .page-wings-and-wires main :is(.ww-lede, .ww-madetx p, .lede) { line-height: 1.85; }
 html:lang(zh) .page-wings-and-wires main :is(.ww-col h3, .ww-key h4, .ww-label, .facts dt) { letter-spacing: .08em; }
+html:lang(zh) .page-wings-and-wires .facts div { grid-template-columns: 3.8em minmax(0, 1fr); }
+html:lang(zh) .page-wings-and-wires .ww-r { grid-template-columns: 7.4em minmax(0, 1fr); }
 @media (max-width: 1100px) {
   .ww-trackrow { grid-template-columns: minmax(0, 1fr); }
   .ww-lr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 8px; }

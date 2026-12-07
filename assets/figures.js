@@ -139,8 +139,8 @@
     const N = items.length;
     if (!N || caps.length !== N) return false;
     const SEG = 1.0;                                   // viewports of scroll for each project
-    const SETTLE = 110;                                // ms the scroll must rest on a project before it plays
-    const T = { fold: 380, travel: 620, burst: 760, draw: 1400, cap: 420 };
+    const SETTLE = 80;                                 // ms the scroll must rest on a project before it plays
+    const T = { fold: 260, travel: 420, burst: 540, draw: 1400, cap: 300 };
     const field = make('svg', 'field');
     field.setAttribute('aria-hidden', 'true');
     field.setAttribute('focusable', 'false');
@@ -157,7 +157,7 @@
       const fig = prepare(g, JSON.parse(li.dataset.person));
       fig.g = g;
       fig.box = JSON.parse(li.dataset.box);
-      fig.drawMs = +li.querySelector('.fig').dataset.draw || T.draw;
+      fig.drawMs = Math.round((+li.querySelector('.fig').dataset.draw || T.draw) * 0.72);
       setBurst(fig, 0, false);
       setDraw(fig, 0);
       return fig;
@@ -229,11 +229,11 @@
       f.over = true;
       const from = P.slice(), to = homes[i];
       const travel = Math.hypot(to[0] - from[0], to[1] - from[1]) > 1 ? T.travel : 0;
-      if (travel) tween('person', 0, 1, now + 120, T.travel, easeInOut, t => { P = lerp(from, to, t); });
-      const t1 = now + (travel ? 120 + travel * 0.75 : 60);
+      if (travel) tween('person', 0, 1, now + 60, T.travel, easeInOut, t => { P = lerp(from, to, t); });
+      const t1 = now + (travel ? 60 + travel * 0.65 : 40);
       tween(`e${i}`, f.e, 1, t1, T.burst, linear, v => { f.e = v; });          // the stagger lives in setBurst
-      tween(`d${i}`, f.d, 1, t1 + 420, f.drawMs, linear, v => { f.d = v; });
-      tween(`c${i}`, f.on, 1, t1 + 200, T.cap, easeOut, v => { f.on = v; });
+      tween(`d${i}`, f.d, 1, t1 + 240, f.drawMs, linear, v => { f.d = v; });
+      tween(`c${i}`, f.on, 1, t1 + 60, T.cap, easeOut, v => { f.on = v; });
       if (still) {
         tweens.clear();
         P = to.slice();
@@ -280,7 +280,7 @@
         setDraw(fig, fig.d);
         const cap = caps[j];
         cap.style.opacity = String(fig.on);
-        cap.style.transform = `translateY(${f1((1 - fig.on) * 14)}px)`;
+        cap.style.setProperty('--dy', `${f1((1 - fig.on) * 14)}px`);
         cap.classList.toggle('on', fig.on > 0.5);
         cap.tabIndex = fig.on > 0.5 ? 0 : -1;
       });
@@ -307,7 +307,7 @@
     if (still || scrollY > 0 || !line) reveal();
     else {
       hero.addEventListener('animationend', reveal, { once: true });
-      setTimeout(reveal, 7000);                           // in case the animation never reports back
+      setTimeout(reveal, 3400);                           // in case the animation never reports back
     }
     addEventListener('scroll', () => { if (scrollY > 0) reveal(); wake(); }, { passive: true });
     addEventListener('resize', () => {                  // a phone's sliding toolbar resizes the window too: that changes nothing here
