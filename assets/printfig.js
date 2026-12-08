@@ -116,19 +116,11 @@
     };
     requestAnimationFrame(frame);
   };
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      io.unobserve(e.target);
-      const fig = e.target;
-      fig.pfReady.then(({ img, data, srcs, words }) => run(fig, img, data, srcs, words)).catch(() => restore(fig));
-    }
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
-  for (const fig of figs) {
+  const load = (url) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+  const prepareFig = (fig) => {
+    if (fig.pfReady) return fig.pfReady;
     const img = shown(fig);
-    if (!img) continue;
-    img.style.visibility = 'hidden';
-    const load = (url) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    if (!img) return Promise.reject();
     fig.pfReady = fetch(fig.dataset.print).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then((data) => Promise.all([data, img.decode ? img.decode().then(() => img) : img,
         ...(data.src || []).map(load), data.words ? load(data.words) : null]))
@@ -137,6 +129,30 @@
         return { img, data, srcs: rest.length ? rest : [im], words };
       });
     fig.pfReady.catch(() => restore(fig));
+    return fig.pfReady;
+  };
+  const preIo = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      preIo.unobserve(e.target);
+      prepareFig(e.target);
+    }
+  }, { rootMargin: '650px 0px' });
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target);
+      const fig = e.target;
+      const img = shown(fig);
+      if (img) img.style.visibility = 'hidden';
+      const guard = setTimeout(() => { if (!fig.querySelector('canvas.pf')) restore(fig); }, 2800);
+      prepareFig(fig).then(({ img: im, data, srcs, words }) => { clearTimeout(guard); run(fig, im, data, srcs, words); })
+        .catch(() => { clearTimeout(guard); restore(fig); });
+    }
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
+  for (const fig of figs) {
+    if (!shown(fig)) continue;
+    preIo.observe(fig);
     io.observe(fig);
   }
   addEventListener('beforeprint', () => figs.forEach(restore));

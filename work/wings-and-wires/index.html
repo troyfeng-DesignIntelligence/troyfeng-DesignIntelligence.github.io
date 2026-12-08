@@ -24,10 +24,10 @@
 <link rel="preload" href="../../assets/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/fonts.css?v=d4d80012">
-<link rel="stylesheet" href="../../assets/site.css?v=100d4f0c">
+<link rel="stylesheet" href="../../assets/site.css?v=aadb93bf">
 <script>(function(){try{var r=document.referrer||'',l=location.pathname,w='/work/wings-and-wires/',s='/work/side-dish/',m='/work/dear-monica/';if(r.indexOf(location.origin)!==0||(r.indexOf(w)<0&&r.indexOf(s)<0&&r.indexOf(m)<0)||l.indexOf(w)>-1||l.indexOf(s)>-1||l.indexOf(m)>-1)return;var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};if(n.type==='reload'||n.type==='back_forward'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;if('onpagereveal' in window){addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v&&v.types){v.types.add('ww-out')}else{if(v)v.skipTransition();d.classList.add('ww-out')}},{once:true})}else d.classList.add('ww-out')}catch(e){}})();(function(){try{var r=document.referrer||'',p='/work/piano-wharf/',l=location.pathname;if(r.indexOf(location.origin)!==0||r.indexOf(p)<0||l.indexOf(p)>-1||l.indexOf('/work/wings-and-wires/')>-1||l.indexOf('/work/side-dish/')>-1||l.indexOf('/work/dear-monica/')>-1)return;var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};if(n.type==='reload'||n.type==='back_forward'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;if('onpagereveal' in window){addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v&&v.types){v.types.add('pw-out')}else{if(v)v.skipTransition();d.classList.add('pw-out')}},{once:true})}else d.classList.add('pw-out')}catch(e){}})();(function(){try{var d=document.documentElement,r=document.referrer||'',n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};if(r.indexOf(location.origin)!==0||r.indexOf('/work/wings-and-wires/')>-1||r.indexOf('/work/side-dish/')>-1||r.indexOf('/work/dear-monica/')>-1||n.type==='reload'||n.type==='back_forward'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;if('onpagereveal' in window){addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v&&v.types){v.types.add('ww-in')}else{if(v)v.skipTransition();d.classList.add('ww-in')}},{once:true})}else d.classList.add('ww-in')}catch(e){}})();</script>
 <script src="../../assets/figures.js?v=0ba8beec" defer></script>
-<script src="../../assets/livefig.js?v=ffe725bb" defer></script><link rel="stylesheet" href="../../assets/wings.css?v=b6747096">
+<script src="../../assets/livefig.js?v=df24b264" defer></script><link rel="stylesheet" href="../../assets/wings.css?v=b6747096">
 </head>
 <body class="page-project page-wings-and-wires">
 <header class="top wrap">
@@ -35,7 +35,7 @@
   <nav aria-label="Main">
     <ul>
       <li><a href="../../#work">Work</a></li>
-      <li><a href="../../#other-works">Other works</a></li>
+      <li><a href="../../index/">Index</a></li>
       <li><a href="../../about/">About</a></li>
       <li><a href="../../cv/">CV</a></li>
       <li class="lang" translate="no"><b aria-current="true">EN</b><a href="zh.html" hreflang="zh-CN" lang="zh-CN">中文</a></li>
@@ -70,13 +70,66 @@
   <p><a href="mailto:aquacarousal@gmail.com">aquacarousal@gmail.com</a><a href="https://github.com/troyfeng-DesignIntelligence">GitHub</a></p>
   <p>Kaiqi Feng, 2026</p>
 </footer>
-<script>/* sizes="auto" where the browser lacks it (Safari, Firefox): a lazy image not yet fetched takes the width it is drawn at,
-   which with object-fit: cover can be wider than its box */
+<script>/* sizes="auto" fallback + deferred SVG <image>, viewport-aware hero clip, and hover HTML prefetch */
 for (const i of document.querySelectorAll('img[srcset][loading="lazy"]')) {
   const r = i.getBoundingClientRect(), w = +i.getAttribute('width'), h = +i.getAttribute('height');
   if (r.width <= 1 || i.currentSrc) continue;
   const cover = w && h && getComputedStyle(i).objectFit === 'cover' ? Math.max(1, r.height / r.width * w / h) : 1;
   i.sizes = Math.ceil(r.width * cover) + 'px';
-}</script>
+}
+(() => {
+  const imgs = [...document.querySelectorAll('image[data-svg-href]')];
+  if (imgs.length) {
+    const load = (im) => { if (im.dataset.svgHref) { im.setAttribute('href', im.dataset.svgHref); delete im.dataset.svgHref; } };
+    if ('IntersectionObserver' in window) {
+      const map = new Map();
+      for (const im of imgs) { const s = im.closest('svg') || im; (map.get(s) || map.set(s, []).get(s)).push(im); }
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); (map.get(e.target) || []).forEach(load); }
+      }, { rootMargin: '1100px 0px' });
+      for (const s of map.keys()) io.observe(s);
+    } else imgs.forEach(load);
+    addEventListener('beforeprint', () => imgs.forEach(load));
+  }
+  const clip = document.querySelector('video[data-hero-clip]');
+  if (clip && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
+    let inView = true;
+    const sync = () => { if (inView) clip.play().catch(() => {}); else clip.pause(); };
+    const arm = () => {
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(clip);
+      } else sync();
+    };
+    const ready = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]) : Promise.resolve();
+    if (document.readyState === 'complete') ready.then(arm);
+    else addEventListener('load', () => ready.then(arm), { once: true });
+  }
+  if (!(navigator.connection && navigator.connection.saveData)) {
+    const seen = new Set();
+    let timer = 0;
+    const pref = (a) => {
+      if (!a || !a.href || a.target || a.hasAttribute('download')) return;
+      const u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || u.pathname === location.pathname || /\.(?:pdf|mp4|webp|png|jpg)$/i.test(u.pathname)) return;
+      const key = u.origin + u.pathname;
+      if (seen.has(key)) return;
+      seen.add(key);
+      const l = document.createElement('link');
+      l.rel = 'prefetch';
+      l.href = u.href;
+      document.head.appendChild(l);
+    };
+    document.addEventListener('pointerover', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      clearTimeout(timer);
+      if (a) timer = setTimeout(() => pref(a), 65);
+    }, { passive: true });
+    document.addEventListener('pointerout', () => clearTimeout(timer), { passive: true });
+    document.addEventListener('touchstart', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (a) pref(a);
+    }, { passive: true });
+  }
+})();</script>
 </body>
 </html>

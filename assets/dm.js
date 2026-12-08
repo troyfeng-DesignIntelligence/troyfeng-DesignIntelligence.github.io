@@ -5,6 +5,7 @@
     var video = dlg.querySelector('video');
     if (!video) return;
     function open() {
+      if (video.dataset.poster) { video.poster = video.dataset.poster; delete video.dataset.poster; }
       if (!dlg.open) dlg.showModal();
       var p = video.play();
       if (p && p.catch) p.catch(function () {});

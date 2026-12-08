@@ -14,6 +14,7 @@
     }
     ['loadedmetadata', 'progress', 'canplay', 'durationchange'].forEach(function (k) { v.addEventListener(k, seek); });
     function open(t) {
+      if (v.dataset.poster) { v.poster = v.dataset.poster; delete v.dataset.poster; }
       if (!dlg.open) dlg.showModal();
       want = t;
       seek();

@@ -24,7 +24,7 @@
 <link rel="preload" href="assets/fonts/funnel-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css?v=d4d80012">
-<link rel="stylesheet" href="assets/site.css?v=100d4f0c">
+<link rel="stylesheet" href="assets/site.css?v=aadb93bf">
 <script>(function(){try{var r=document.referrer||'',l=location.pathname,w='/work/wings-and-wires/',s='/work/side-dish/',m='/work/dear-monica/';if(r.indexOf(location.origin)!==0||(r.indexOf(w)<0&&r.indexOf(s)<0&&r.indexOf(m)<0)||l.indexOf(w)>-1||l.indexOf(s)>-1||l.indexOf(m)>-1)return;var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};if(n.type==='reload'||n.type==='back_forward'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;if('onpagereveal' in window){addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v&&v.types){v.types.add('ww-out')}else{if(v)v.skipTransition();d.classList.add('ww-out')}},{once:true})}else d.classList.add('ww-out')}catch(e){}})();(function(){try{var r=document.referrer||'',p='/work/piano-wharf/',l=location.pathname;if(r.indexOf(location.origin)!==0||r.indexOf(p)<0||l.indexOf(p)>-1||l.indexOf('/work/wings-and-wires/')>-1||l.indexOf('/work/side-dish/')>-1||l.indexOf('/work/dear-monica/')>-1)return;var n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};if(n.type==='reload'||n.type==='back_forward'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;if('onpagereveal' in window){addEventListener('pagereveal',function(e){var v=e.viewTransition;if(v&&v.types){v.types.add('pw-out')}else{if(v)v.skipTransition();d.classList.add('pw-out')}},{once:true})}else d.classList.add('pw-out')}catch(e){}})();document.documentElement.classList.add('js-stages')</script>
 <script src="assets/figures.js?v=0ba8beec" defer></script>
 </head>
@@ -34,7 +34,7 @@
   <nav aria-label="主导航">
     <ul>
       <li><a href="#work">作品</a></li>
-      <li><a href="#other-works">其他作品</a></li>
+      <li><a href="index/zh.html">目录</a></li>
       <li><a href="about/zh.html">关于</a></li>
       <li><a href="cv/zh.html">简历</a></li>
       <li class="lang" translate="no"><a href="./" hreflang="en" lang="en">EN</a><b aria-current="true" lang="zh-CN">中文</b></li>
@@ -135,15 +135,11 @@
     </div>
   </section>
 
-  <section class="others wrap" aria-labelledby="other-works">
-    <h2 id="other-works">其他作品</h2>
-    <ul>
-      <li><a class="row" href="work/fpd/zh.html"><span class="nm">F%D Creative Studio</span><span class="ln">两个人的食物设计工作室。我们在上海一间共享厨房的长桌旁举办工作坊，希望借由共同做饭与进食，让人与人重新彼此靠近。</span><span class="yr">2025</span></a></li>
-      <li><a class="row" href="work/visual-branding/zh.html"><span class="nm">Visual Branding and the Politics of Gentrification</span><span class="ln">这是一篇探讨城市视觉品牌与绅士化政治的论文。在巴塞罗那生活时，我常觉得整座城市都在为镜头精心修饰自己；由此展开追问：一座城市越上镜，原本住在其中的人，是不是反而越难留下？</span><span class="yr">2026</span></a></li>
-      <li><a class="row" href="work/piano-wharf/zh.html"><span class="nm">Piano Wharf</span><span class="ln">鼓浪屿是一座没有汽车的宁静小岛，所有人都乘轮渡上岛，在同一个候船厅里停留。我们为这座候船厅做了一个提案：让实时潮水像敲击琴键般拨响岛上的地名，此刻最响的那个名字，便是接下来漫步的去处。</span><span class="yr">2026</span></a></li>
-      <li><a class="row" href="work/side-dish/zh.html"><span class="nm">Side Dish</span><span class="ln">“电子榨菜”是指吃饭时用来下饭的视频。在这部三维动画短片里，榨菜反客为主成了正餐：穿着西装、没有面孔的食客一口接一口地吃着电路板，始终不曾抬头。</span><span class="yr">2025–26</span></a></li>
-      <li><a class="row" href="work/dear-monica/zh.html"><span class="nm">Dear Monica</span><span class="ln">一只住在上海的老鼠写给妈妈的信。一部以逐帧手绘为主的动画短片，记录了我初到上海这座大城市时的孤单与迷茫。</span><span class="yr">2024</span></a></li>
-    </ul>
+  <section class="home-all wrap" aria-label="完整目录">
+    <a class="home-all-link" href="index/zh.html">
+      <span class="lbl">作品目录 · 共 12 件</span>
+      <span class="nm">查看全部作品（含工作室、城市研究、空间与动画短片）</span>
+    </a>
   </section>
 </main>
 
@@ -151,13 +147,66 @@
   <p><a href="mailto:aquacarousal@gmail.com">aquacarousal@gmail.com</a><a href="https://github.com/troyfeng-DesignIntelligence">GitHub</a></p>
   <p>冯恺琦，2026</p>
 </footer>
-<script>/* sizes="auto" where the browser lacks it (Safari, Firefox): a lazy image not yet fetched takes the width it is drawn at,
-   which with object-fit: cover can be wider than its box */
+<script>/* sizes="auto" fallback + deferred SVG <image>, viewport-aware hero clip, and hover HTML prefetch */
 for (const i of document.querySelectorAll('img[srcset][loading="lazy"]')) {
   const r = i.getBoundingClientRect(), w = +i.getAttribute('width'), h = +i.getAttribute('height');
   if (r.width <= 1 || i.currentSrc) continue;
   const cover = w && h && getComputedStyle(i).objectFit === 'cover' ? Math.max(1, r.height / r.width * w / h) : 1;
   i.sizes = Math.ceil(r.width * cover) + 'px';
-}</script>
+}
+(() => {
+  const imgs = [...document.querySelectorAll('image[data-svg-href]')];
+  if (imgs.length) {
+    const load = (im) => { if (im.dataset.svgHref) { im.setAttribute('href', im.dataset.svgHref); delete im.dataset.svgHref; } };
+    if ('IntersectionObserver' in window) {
+      const map = new Map();
+      for (const im of imgs) { const s = im.closest('svg') || im; (map.get(s) || map.set(s, []).get(s)).push(im); }
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) if (e.isIntersecting) { io.unobserve(e.target); (map.get(e.target) || []).forEach(load); }
+      }, { rootMargin: '1100px 0px' });
+      for (const s of map.keys()) io.observe(s);
+    } else imgs.forEach(load);
+    addEventListener('beforeprint', () => imgs.forEach(load));
+  }
+  const clip = document.querySelector('video[data-hero-clip]');
+  if (clip && !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
+    let inView = true;
+    const sync = () => { if (inView) clip.play().catch(() => {}); else clip.pause(); };
+    const arm = () => {
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(clip);
+      } else sync();
+    };
+    const ready = document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]) : Promise.resolve();
+    if (document.readyState === 'complete') ready.then(arm);
+    else addEventListener('load', () => ready.then(arm), { once: true });
+  }
+  if (!(navigator.connection && navigator.connection.saveData)) {
+    const seen = new Set();
+    let timer = 0;
+    const pref = (a) => {
+      if (!a || !a.href || a.target || a.hasAttribute('download')) return;
+      const u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || u.pathname === location.pathname || /\.(?:pdf|mp4|webp|png|jpg)$/i.test(u.pathname)) return;
+      const key = u.origin + u.pathname;
+      if (seen.has(key)) return;
+      seen.add(key);
+      const l = document.createElement('link');
+      l.rel = 'prefetch';
+      l.href = u.href;
+      document.head.appendChild(l);
+    };
+    document.addEventListener('pointerover', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      clearTimeout(timer);
+      if (a) timer = setTimeout(() => pref(a), 65);
+    }, { passive: true });
+    document.addEventListener('pointerout', () => clearTimeout(timer), { passive: true });
+    document.addEventListener('touchstart', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (a) pref(a);
+    }, { passive: true });
+  }
+})();</script>
 </body>
 </html>

@@ -205,6 +205,10 @@
     }
   };
   const play = (svg) => {
+    for (const im of svg.querySelectorAll('image[data-svg-href]')) {
+      im.setAttribute('href', im.dataset.svgHref);
+      delete im.dataset.svgHref;
+    }
     const items = svg.lfItems;
     for (const it of items) {
       if (it.clip) {
