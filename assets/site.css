@@ -253,11 +253,16 @@ html:not(.js-stages) .coda-tag, .others-coda.on:not(.roam) .coda-tag { opacity: 
 .ix-pane.on { position: relative; opacity: 1; pointer-events: auto; transform: none; }
 .ix-thumb-wrap {
   position: relative; width: 100%; overflow: hidden;
-  background: #e8ecec; border: 1px solid var(--rule);
+  background-color: #e8ecec; background-size: contain; background-position: center; background-repeat: no-repeat;
+  border: 1px solid var(--rule);
 }
-.ix-thumb-wrap.dark { background: #080808; border-color: #242829; }
-.ix-thumb-wrap.light { background: #ffffff; }
-.ix-thumb-wrap img { width: 100%; height: auto; max-height: 336px; object-fit: contain; display: block; background: none; }
+.ix-thumb-wrap.dark { background-color: #080808; border-color: #242829; }
+.ix-thumb-wrap.light { background-color: #ffffff; }
+.ix-thumb-wrap img {
+  width: 100%; height: auto; max-height: 336px; object-fit: contain; display: block; background: none;
+  opacity: 0; transition: opacity .16s ease-out;
+}
+.ix-thumb-wrap img.ready { opacity: 1; }
 .ix-rest-box {
   width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--rule);
   display: grid; place-items: center; background: rgba(255, 255, 255, 0.32);
