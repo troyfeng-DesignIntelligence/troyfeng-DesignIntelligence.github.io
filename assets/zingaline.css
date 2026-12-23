@@ -6,10 +6,6 @@ html:lang(zh) .page-zingaline .zp :is(.kind, .q8h, .z1-cap, .group .who, .zg-hin
 html:lang(zh) .page-zingaline .zp :is(.hash, .z1-name) { line-height: 1.1; }
 .page-zingaline .zp :is(.lead, .origin p, .zp-big, .zp-gap, .goal, .ay, .setting, .z4-text p, .z5-show > p, .friends blockquote p, .reflection p),
 .page-zingaline :is(.details dd, .credits) { text-wrap: pretty; }
-.zg-film { max-width: 880px; margin-top: 48px; }
-.zg-film video { display: block; width: 100%; height: auto; background: #101314; }
-.zg-film figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--soft); }
-.zg-film figcaption b { margin-right: 6px; color: var(--ink); }
 .act.zp { margin-top: 112px; padding-top: 12px; border-top: 1px solid var(--ink); }
 .act.zp > .hd:first-child { margin-top: 8px; }
 .zp p, .zp li { font-size: 14.5px; line-height: 1.55; }

@@ -17,15 +17,6 @@ html:lang(zh) .fc :is(.fc-tx, .fc-ins li, .fc-dec li, .fc-rem li) { line-height:
 html:lang(zh) .page-feeding-the-cloud .facts div { grid-template-columns: 3.6em minmax(0, 1fr); }
 html:lang(zh) .page-feeding-the-cloud .facts dd { text-wrap: pretty; }
 html:lang(zh) .fc-facts div { grid-template-columns: 3.2em minmax(0, 1fr); }
-.fc-film { display: grid; grid-template-columns: minmax(0, 1fr) 220px; column-gap: 44px; align-items: end; margin-top: 56px; }
-.fc-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
-.fc-film figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
-.fc-film figcaption b { margin-right: 6px; font-weight: 600; color: var(--ink); }
-.fc-chapters .chapters { margin-top: 6px; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); counter-reset: ch; }
-.fc-chapters .chapters li::before { counter-increment: ch; content: counter(ch, decimal-leading-zero) " "; }
-.fc-chapters .chapters button { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-.fc-chapters .chapters button:hover, .fc-chapters .chapters button.on { color: var(--ink); }
-.fc-chapters .chapters .t { margin-left: 4px; font-variant-numeric: tabular-nums; }
 .f1-grid { display: grid; grid-template-columns: minmax(0, 440fr) minmax(0, 390fr) minmax(0, 870fr); column-gap: 40px; margin-top: 30px; align-items: start; }
 .fc-facts { margin-top: 6px; font-size: 13px; line-height: 1.45; }
 .fc-facts div { display: grid; grid-template-columns: 4.8em minmax(0, 1fr); gap: 10px; padding: 5px 0 6px; border-top: 1px solid var(--rule); }
@@ -108,7 +99,6 @@ html:lang(zh) .fc-facts div { grid-template-columns: 3.2em minmax(0, 1fr); }
   .f3-low, .f4-grid { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
   .f4-rf { grid-template-columns: minmax(0, 190px) minmax(0, 400px); row-gap: 24px; }
   .f4-rf-tx { grid-column: 1 / -1; }
-  .fc-film { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
 }
 @media (max-width: 760px) {
   .page-feeding-the-cloud .act.fc { margin-top: 96px; }

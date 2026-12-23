@@ -30,7 +30,7 @@
 .ww-act { margin-top: 150px; padding-top: 22px; border-top: 1px solid var(--rule); }
 .ww-h { max-width: 21em; font: italic 400 clamp(30px, 3.4vw, 50px)/1.08 var(--ww-head); color: var(--ww-hi); text-wrap: balance; }
 .ww-lede { max-width: 40em; margin-top: 20px; font: 400 18px/1.55 var(--ww-read); color: var(--ink); text-wrap: pretty; }
-.ww-cap, .ww-note, .ww-hint { max-width: 62em; margin-top: 12px; font: 400 12.5px/1.55 var(--ww-mono); color: var(--ink-2); }
+.ww-cap, .ww-note, .ww-hint, .page-wings-and-wires .p-first figcaption { max-width: 62em; margin-top: 12px; font: 400 12.5px/1.55 var(--ww-mono); color: var(--ink-2); }
 .ww-hint { display: none; }
 .ww-fig { margin-top: 34px; }
 .ww-scroll { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }

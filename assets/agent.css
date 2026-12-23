@@ -220,22 +220,6 @@ html:lang(zh) .b-walk > div { line-height: 1.75; }
 .ag-hai > span > * { display: block; overflow-wrap: anywhere; }
 .ag-hai b { font: 400 22px/1.1 var(--serif); color: var(--ink); margin-bottom: 4px; }
 .ag-hai:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
-.ag-film { display: grid; grid-template-columns: minmax(0, 1fr) 200px; column-gap: var(--gap); align-items: end; margin-top: 88px; }
-.ag-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #e4e9e9; }
-.ag-film figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
-.ag-film figcaption b { font-weight: 500; color: var(--ink); margin-right: 6px; }
-.ag-film-side .tag { margin-top: 18px; font-size: 13px; color: var(--ink-2); }
-.ag-film-side .tag:first-child { margin-top: 0; }
-.ag-film-side .lang { display: flex; gap: 6px; margin-top: 6px; }
-.ag-film-side .lang button {
-  padding: 5px 12px; border: 1px solid var(--rule); background: none; font: 400 14px/1.2 var(--sans); color: var(--ink-2); cursor: pointer;
-}
-.ag-film-side .lang button.on { border-color: var(--ink); color: var(--ink); }
-.ag-film-side .chapters { margin-top: 6px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); counter-reset: ch; }
-.ag-film-side .chapters li::before { counter-increment: ch; content: counter(ch, decimal-leading-zero) " "; color: var(--rule); }
-.ag-film-side .chapters button { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
-.ag-film-side .chapters button:hover { color: var(--ink); }
-.ag-film-side .chapters li.on button { color: var(--accent); }
 .ag-hai26 { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--gap); row-gap: 28px; margin-top: 48px; }
 .ag-hai26 .text { grid-column: 2; grid-row: 1; }
 .ag-hai26 .text > p { max-width: 36em; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
@@ -250,9 +234,6 @@ html:lang(zh) .b-walk > div { line-height: 1.75; }
 .b-links { display: flex; flex-direction: column; gap: 8px; margin-top: 28px; font: 400 15px/1.4 var(--serif); }
 .b-links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
 @media (max-width: 1100px) {
-  .ag-film { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
-  .ag-film-side { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 32px; }
-  .ag-film-side .chapters { columns: 2; }
   .b-spread { column-gap: 40px; }
   .b-loop { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
 }
@@ -268,8 +249,6 @@ html:lang(zh) .b-walk > div { line-height: 1.75; }
   .ag-hai26 .strip { margin-bottom: 0; gap: 10px; }
 }
 @media (max-width: 640px) {
-  .ag-film { margin-top: 56px; }
-  .ag-film-side { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
   .b-plate { padding: 8px; }
   .b-prose p, .b-key li, .b-intro, .b-probs p, .b-ov li, .b-big .t { font-size: 16px; }
   .b-loop .mk { width: 22px; height: 22px; font-size: 13px; line-height: 19px; }
@@ -287,6 +266,7 @@ html:lang(zh) .b-walk > div { line-height: 1.75; }
   .b-ctr .ct .pn { grid-column: 1 / -1; margin: 0 0 8px; }
   .b-rt li { grid-template-columns: minmax(0, 1fr) 8.8ch 7.2ch; row-gap: 4px; }
   .b-rt li.hd span { white-space: nowrap; }
+  .b-rt li.hd span:first-child { white-space: normal; }      
   .b-rt .r { grid-column: 1 / -1; }
   .b-rt li.hd span:last-child { display: none; }
   .b-pcards { grid-template-columns: minmax(0, 1fr); }

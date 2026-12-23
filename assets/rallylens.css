@@ -25,10 +25,6 @@ html:lang(zh) .page-rallylens main :is(.rl-t, .rl-more, .rl-s, .rl-n, .r2-green 
 }
 html:lang(zh) .page-rallylens main :is(.rl-said, .r1-wants .want) { font-family: var(--rl-kai); font-style: normal; }
 html:lang(zh) .page-rallylens .r3-svg .q { font-family: var(--rl-kai); font-style: normal; }
-.rl-film { max-width: 880px; margin-top: 56px; }
-.rl-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #101314; }
-.rl-film figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
-.rl-film figcaption b { margin-right: 6px; font-weight: 600; color: var(--ink); }
 .page-rallylens .act.rl { margin-top: 136px; }
 .page-rallylens .act.r1 { margin-top: 88px; }
 .rl .rl-hd { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 18px; row-gap: 2px; }
@@ -47,7 +43,7 @@ html:lang(zh) .page-rallylens .rl :is(.r1-wants .who, .r1-wants .w, .rl2-hd p, .
 html:lang(zh) .page-rallylens .rl :is(.rl2-both p, .r2-green li p:last-child, .r4-spec, .r1-note) { line-height: 1.6; }
 .r1-band { position: relative; width: 100vw; margin: 0 0 0 calc(50% - 50vw); background: var(--accent); }
 .r1-court { position: relative; }
-.rl-courtsvg { display: block; width: 100%; height: clamp(130px, 11.5vw, 210px); }
+.rl-courtsvg { display: block; width: 100%; height: clamp(130px, 13.44vw, 300px); }      
 .rl-courtsvg .rl-lines line { stroke: var(--line); }
 .rl-courtsvg .rl-lace line { stroke: var(--line); stroke-linecap: round; }
 .rl-courtsvg .rl-lace circle { fill: var(--line); }
@@ -56,7 +52,7 @@ html:lang(zh) .page-rallylens .rl :is(.rl2-both p, .r2-green li p:last-child, .r
 .r1-band .rl-player { position: absolute; bottom: 0; width: auto; height: 124%; max-height: 270px; pointer-events: none; }   
 .r1-band .rl-player.l { left: var(--inset); }
 .r1-band .rl-player.r { right: var(--inset); height: 100%; }
-.r1-note { position: absolute; left: calc(50% + 17.2vw); bottom: 9%; max-width: calc(21.5vw - 84px); font: 400 11.5px/1.55 var(--rl-mono); color: var(--line); }
+.r1-note { display: flex; flex-wrap: wrap; gap: 2px 40px; padding: 11px var(--inset) 13px; font: 400 12.5px/1.55 var(--rl-mono); color: var(--court-ink); }
 .r1-cols { display: grid; grid-template-columns: minmax(0, 480fr) minmax(0, 700fr) minmax(0, 480fr); column-gap: 44px; margin-top: 52px; align-items: start; }
 .rl-tab { margin-top: 26px; font-size: 13.5px; line-height: 1.5; }
 .rl-tab div { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 10px; padding: 7px 0 8px; border-top: 1px solid var(--rule); }
@@ -200,9 +196,6 @@ html:lang(zh) .page-rallylens .r4-try a { font-family: var(--rl-fun); font-weigh
 @media (prefers-reduced-motion: no-preference) {
   .m-on .r1-nums .bar span, .m-on .r2-auc .b { transition: transform .9s cubic-bezier(.2, .7, .2, 1) calc(var(--d, 0ms) + 280ms); }
   .m-on .r1-nums.m-wait:not(.m-in) .bar span, .m-on .r2-auc.m-wait:not(.m-in) .b { transform: scaleX(0); }
-}
-@media (max-width: 1320px) {
-  .r1-note { position: static; max-width: none; padding: 8px var(--margin) 10px; background: var(--accent); }
 }
 @media (max-width: 1100px) {
   .r1-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 48px; }

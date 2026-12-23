@@ -413,19 +413,41 @@
     const between = y => Boolean(codaDot) && y > lastY + 6 && y < othersY - 6;
     // "ready": the page has come to rest on the last project, so it has been seen; only then does going down go on
     let ready = false, prevY = scrollY, dir = 0, restTimer = 0, touching = false;
+    // "stroke": a wheel, a finger or a paging key set the page going, so it is read step by step and the page may take over
+    // on the way. Anything else is a jump and passes the ending by: the menu's Work, Home and End, the scrollbar, a word the
+    // browser finds, a tap on a phone's status bar. (Until 2026-12-23 these too were caught on the way up from Other works,
+    // so the menu and the Home key ended on the last project.) A jump that ends in between goes to the nearer stop.
+    let stroke = false;
     const heading = d => (d > 0 && ready && cur === N - 1 ? othersY : lastY);
+    const nearer = y => (y - lastY > othersY - y ? othersY : lastY);
     const atRest = () => {                              // the scroll has stopped: on the last project, or in between
       if (carry || touching) return;
       const y = scrollY;
-      if (between(y)) carryTo(heading(dir), performance.now());
+      if (between(y)) carryTo(stroke ? heading(dir) : nearer(y), performance.now());
       else if (Math.abs(y - lastY) < 6) ready = true;
+      stroke = false;
     };
-    addEventListener('touchstart', () => { touching = true; }, { passive: true });
+    const jump = () => {
+      stroke = false;
+      if (carry) { carry = null; root.style.scrollSnapType = ''; }
+      clearTimeout(restTimer);
+      restTimer = setTimeout(atRest, 400);              // in case the jump goes nowhere: otherwise each scroll sets it again
+    };
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (a && a.hash && a.href.split('#')[0] === location.href.split('#')[0]) jump();
+    });
+    addEventListener('keydown', e => {
+      if (e.key === 'Home' || e.key === 'End' || (e.metaKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown'))) jump();
+      else if (['PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', ' '].includes(e.key)) stroke = true;
+    });
+    addEventListener('touchstart', () => { touching = stroke = true; }, { passive: true });
     const untouch = () => { touching = false; clearTimeout(restTimer); restTimer = setTimeout(atRest, 140); };
     addEventListener('touchend', untouch, { passive: true });
     addEventListener('touchcancel', untouch, { passive: true });
     addEventListener('wheel', e => {
       if (!codaDot || !e.deltaY) return;
+      stroke = true;
       const now = performance.now();
       if (carry || now < holdUntil) {                   // on the way, and the rest of the same gesture: the wheel waits
         e.preventDefault();
@@ -456,7 +478,7 @@
       if (y > 0) reveal();
       if (!carry) {
         if (Math.abs(y - prevY) > 0.5) dir = Math.sign(y - prevY);
-        if (between(y) && !touching && (dir < 0 || (ready && cur === N - 1))) carryTo(heading(dir), performance.now());
+        if (between(y) && stroke && !touching && (dir < 0 || (ready && cur === N - 1))) carryTo(heading(dir), performance.now());
         if (Math.abs(y - lastY) >= 6) ready = false;
         clearTimeout(restTimer);
         restTimer = setTimeout(atRest, 140);            // at rest in between: on to the stop it was heading for
@@ -523,11 +545,10 @@
     setBurst(fig, 1, false);
     let raf = 0;
     const fit = () => setStrokeScale(fig, Math.max(0.05, svg.getBoundingClientRect().width / 412));
-    const open = document.querySelector('.p-open');
     const frame = () => {
       raf = 0;
       setDraw(fig, still ? 1 : clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight)));
-      svg.classList.toggle('on', !open || open.getBoundingClientRect().bottom < innerHeight - 60);
+      svg.classList.toggle('on', src.getBoundingClientRect().bottom < 0);      // once the large one has left the screen
     };
     const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
     fit();
